@@ -24,7 +24,7 @@ use App\Models\Gallery;
 use App\Models\Herosection;
 use App\Models\Product;
 use App\Models\Team;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 
@@ -107,6 +107,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
 
     Route::delete('/activities/delete/{id}', [ActivityController::class, 'destroy'])
         ->name('activities.delete');
+
+    Route::post('/logout', function () {
+        Auth::logout();
+        return redirect('/login');
+    })->name('logout');
 
 });
 Route::middleware('auth')->group(function () {
