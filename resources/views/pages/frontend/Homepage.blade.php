@@ -338,7 +338,8 @@
                         {{-- Competitive pricing --}}
                         <div class="flex flex-col gap-3 items-center lg:items-start text-center lg:text-left">
 
-                            <img src="{{ asset('icons/badge.png') }}" class="w-10 h-10 lg:w-12 lg:h-12 object-contain filter brightness-0 invert">
+                            <img src="{{ asset('icons/badge.png') }}"
+                                class="w-10 h-10 lg:w-12 lg:h-12 object-contain filter brightness-0 invert">
 
                             <div>
                                 <p class="text-base lg:text-[19px] font-bold">
@@ -423,85 +424,107 @@
         {{-- CARDS --}}
         <div
             class="container max-w-7xl mx-auto
-        grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
-        gap-6 lg:gap-10
-        px-5
-        pt-24 sm:pt-28 lg:pt-30
-        pb-16 lg:pb-20">
-
-         {{-- CARD --}}
-            <div
-    class="
-    max-w-[264px]
-    mx-auto
-    relative flex items-end justify-center overflow-hidden rounded-xl
-">
-    <img
-        src="{{ asset('images/ISO & HACCP aligned.png') }}"
-        alt="ISO & HACCP aligned"
-        class="w-full h-[220px] sm:h-[240px] lg:h-[264px] object-cover"
-    >
-
-    {{-- Dark overlay --}}
-    <div class="absolute inset-0 bg-black/35"></div>
-
-    {{-- Text --}}
-    <p class="absolute bottom-5 text-white text-center px-3 text-lg font-semibold">
-        ISO & HACCP aligned
-    </p>
-</div>
-
-                     {{-- CARD --}}
-            <div
-    class="
-    max-w-[264px]
-    mx-auto
-    relative flex items-end justify-center overflow-hidden rounded-xl
-">
-    <img
-        src="{{ asset('images/Modern machinery.png') }}"
-        alt="ISO & HACCP aligned"
-        class="w-full h-[220px] sm:h-[240px] lg:h-[264px] object-cover"
-    >
-
-    {{-- Dark overlay --}}
-    <div class="absolute inset-0 bg-black/35"></div>
-
-    {{-- Text --}}
-    <p class="absolute bottom-5 text-white text-center px-3 text-lg font-semibold">
-        Modern machinery
-    </p>
-</div>
+    grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
+    gap-6 lg:gap-10
+    px-5
+    pt-24 sm:pt-28 lg:pt-30
+    pb-16 lg:pb-20">
 
             {{-- CARD --}}
-            <div
-                class="bg-[#0B0B54]
-            w-full max-w-[264px]
-            h-[220px] sm:h-[240px] lg:h-[264px]
-            mx-auto
-            relative flex items-end justify-center">
+            <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
 
-                <p class="text-white text-center pb-5 px-3">
-                    Reliable supply chain
-                </p>
+                {{-- IMAGE AREA --}}
+                <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
+
+                    <img src="{{ asset('images/iso-certificate-removebg-preview.png') }}" alt="ISO & HACCP aligned"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- optional overlay (if you still want dark effect) --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                </div>
+
+                {{-- TEXT --}}
+                <div class="py-4 px-3 text-center">
+                    <p class="text-lg font-semibold text-[#ED1C24]">
+                        ISO & HACCP aligned
+                    </p>
+                </div>
+
             </div>
 
             {{-- CARD --}}
-            <div
-                class="bg-[#0B0B54]
-            w-full max-w-[264px]
-            h-[220px] sm:h-[240px] lg:h-[264px]
-            mx-auto
-            relative flex items-end justify-center">
+            <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
 
-                <p class="text-white text-center pb-5 px-3">
-                    Export experience
-                </p>
+                {{-- IMAGE AREA --}}
+                <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
+
+                    <img src="{{ asset('images/cogs-removebg-preview.png') }}" alt="ISO & HACCP aligned"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- optional overlay (if you still want dark effect) --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                </div>
+
+                {{-- TEXT --}}
+                <div class="py-4 px-3 text-center">
+                    <p class="text-lg font-semibold text-[#ED1C24]">
+                        Modern machinery
+                    </p>
+                </div>
+
             </div>
 
+            {{-- CARD --}}
+            <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
 
+                {{-- IMAGE AREA --}}
+                <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
+
+                    <img src="{{ asset('images/supply-chain-management-removebg-preview.png') }}" alt="ISO & HACCP aligned"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- optional overlay (if you still want dark effect) --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                </div>
+
+                {{-- TEXT --}}
+                <div class="py-4 px-3 text-center">
+                    <p class="text-lg font-semibold text-[#ED1C24]">
+                        Reliable supply chain
+                    </p>
+                </div>
+
+            </div>
+
+            {{-- CARD --}}
+            <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
+
+                 {{-- IMAGE AREA --}}
+                <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
+
+                    <img src="{{ asset('images/export-removebg-preview.png') }}" alt="ISO & HACCP aligned"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- optional overlay (if you still want dark effect) --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                </div>
+
+                {{-- TEXT --}}
+                <div class="py-4 px-3 text-center">
+                    <p class="text-lg font-semibold text-[#ED1C24]">
+                        Export experience
+                    </p>
+                </div>
+
+            </div>
 
         </div>
+
+    </div>
     </div>
 
     {{-- market we serve --}}

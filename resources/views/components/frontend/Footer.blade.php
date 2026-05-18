@@ -115,7 +115,7 @@
 
                             {{-- Telegram --}}
                             @if ($company->telegram)
-                                <a href="https://t.me/yourusername" target="_blank"
+                                <a href={{ $company->telegram }} target="_blank"
                                     class="w-10 h-10 flex items-center justify-center rounded-full bg-[#229ED9] hover:scale-110 transition duration-300">
                                     <i class="fa-brands fa-telegram text-white"></i>
                                 </a>
@@ -123,7 +123,7 @@
 
                             {{-- WhatsApp --}}
                             @if ($company->whatsapp)
-                                <a href="https://wa.me/85512590666" target="_blank"
+                                <a href={{ $company->whatsapp }} target="_blank"
                                     class="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366] hover:scale-110 transition duration-300">
                                     <i class="fa-brands fa-whatsapp text-white"></i>
                                 </a>
@@ -131,7 +131,7 @@
 
                             {{-- Instagram --}}
                             @if ($company->instagram)
-                                <a href="https://instagram.com" target="_blank"
+                                <a href={{ $company->instagram }} target="_blank"
                                     class="w-10 h-10 flex items-center justify-center rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 hover:scale-110 transition duration-300">
                                     <i class="fa-brands fa-instagram text-white"></i>
                                 </a>

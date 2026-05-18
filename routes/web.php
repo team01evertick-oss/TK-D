@@ -96,7 +96,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     Route::post('/export',              [ExportController::class, 'store'])->name('export.store');
     Route::put('/export/{id}',          [ExportController::class, 'update'])->name('export.update');
     Route::delete('/export/{id}',       [ExportController::class, 'destroy'])->name('export.delete');
-    Route::get('/export/{id}/download', [ExportController::class, 'download'])->name('export.download');
+
 
     // activities
     Route::post('/activities/store', [ActivityController::class, 'store'])

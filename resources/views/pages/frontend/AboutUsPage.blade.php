@@ -74,100 +74,71 @@
         <!-- TEAM SECTION -->
         <div class="container mx-auto px-5 pt-28">
 
-            {{-- FOUNDERS --}}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-
-                @foreach ($teams->whereIn('role', ['Director', 'Founder', 'Co-Founder']) as $member)
+                @foreach ($teams->slice(0, 2) as $member)
                     <div class="text-center">
-
                         <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full ">
-
+                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full  object-contain">
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
                                     class="absolute inset-0 bg-[#ED1C24]
-                            [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
+                        [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-3">
-                            <p class="text-[#ED1C24] font-semibold">
-                                {{ $member->name }}
-                            </p>
-
-                            <p class="text-[#0B0B54]text-sm">
-                                {{ $member->role }}
-                            </p>
+                            <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
+                            <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
                         </div>
-
                     </div>
                 @endforeach
-
             </div>
 
-            {{-- TEAM MEMBERS --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-
-                @foreach ($teams->whereNotIn('role', ['Founder', 'Co-Founder', 'Director'])->take(4) as $member)
+                @foreach ($teams->slice(2, 4) as $member)
                     <div class="text-center">
-
                         <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full  ">
+                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
                                     class="absolute inset-0 bg-[#ED1C24]
-                            [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
+                        [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-3">
-                            <p class="text-[#ED1C24] font-semibold">
-                                {{ $member->name }}
-                            </p>
-
-                            <p class="text-[#0B0B54]text-sm">
-                                {{ $member->role }}
-                            </p>
+                            <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
+                            <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
                         </div>
-
                     </div>
                 @endforeach
-
             </div>
 
-            {{-- LAST ROW --}}
             <div class="flex flex-wrap justify-center gap-6 mt-10">
-
-                @foreach ($teams->whereNotIn('role', ['Founder', 'Co-Founder', 'Director'])->skip(4) as $member)
+                @foreach ($teams->slice(6, 3) as $member)
                     <div class="w-full sm:w-[300px] text-center">
 
                         <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full  ">
+                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
                                     class="absolute inset-0 bg-[#ED1C24]
-                            [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
+                        [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-3">
-                            <p class="text-[#ED1C24] font-semibold">
-                                {{ $member->name }}
-                            </p>
-
-                            <p class="text-[#0B0B54]text-sm">
-                                {{ $member->role }}
-                            </p>
+                            <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
+                            <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
                         </div>
 
                     </div>
                 @endforeach
-
             </div>
 
         </div>
@@ -177,50 +148,44 @@
     {{-- certificate --}}
     <div class="bg-[#0B0B54] py-20">
 
-       <div class="max-w-8xl container mx-auto px-10 space-y-16">
+        <div class="max-w-8xl container mx-auto px-10 space-y-16 lg:px-3">
 
-    @foreach ($certificate as $item)
+            @foreach ($certificate as $item)
+                <div>
 
-        <div>
+                    {{-- TITLE --}}
+                    <div class="mb-8 text-center">
 
-            {{-- TITLE --}}
-            <div class="mb-8 text-center">
+                        <h2 class="text-3xl font-bold text-white">
+                            {{ $item->title }}
+                        </h2>
 
-                <h2 class="text-3xl font-bold text-white">
-                    {{ $item->title }}
-                </h2>
+                        <div class="w-full h-2 bg-gray-400 mt-4 rounded-full"></div>
 
-                <div class="w-full h-2 bg-gray-400 mt-4 rounded-full"></div>
+                    </div>
 
-            </div>
+                    {{-- IMAGES --}}
+                    <div class="flex flex-wrap gap-8 justify-around items-start lg:justify-between lg:gap-3">
 
-            {{-- IMAGES --}}
-            <div class="flex flex-wrap gap-8 justify-around items-start">
+                        @if ($item->images)
+                            @foreach ($item->images as $image)
+                                <div class="group">
 
-                @if ($item->images)
+                                    <img src="{{ asset('storage/' . $image) }}"
+                                        class="h-[200px] lg:h-[330px] xl:h-[400px]
+    w-full object-contain
+    group-hover:scale-105 transition duration-300" />
 
-                    @foreach ($item->images as $image)
+                                </div>
+                            @endforeach
+                        @endif
 
-                        <div class="group">
+                    </div>
 
-                            <img
-                                src="{{ asset('storage/' . $image) }}"
-                                class="h-[420px] w-auto object-contain
-                                group-hover:scale-105 transition duration-300">
-
-                        </div>
-
-                    @endforeach
-
-                @endif
-
-            </div>
+                </div>
+            @endforeach
 
         </div>
-
-    @endforeach
-
-</div>
 
     </div>
 

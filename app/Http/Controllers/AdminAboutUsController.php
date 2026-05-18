@@ -21,7 +21,8 @@ class AdminAboutUsController extends Controller
         $teams = Team::when($search, function ($query) use ($search) {
             $query->where('name', 'like', "%{$search}%")
                 ->orWhere('role', 'like', "%{$search}%");
-        })->get();
+        })->orderBy('order','asc')
+        ->get();
 
         $certificates = Certificate::when($search, function ($query) use ($search) {
             $query->where('title', 'like', "%{$search}%");
