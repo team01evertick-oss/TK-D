@@ -107,7 +107,7 @@
 
                 <!-- IMAGE -->
                 <div class="relative h-[220px] sm:h-[260px] md:h-[292.87px] overflow-hidden">
-                    <img src="{{ asset('images/herosection.jpg') }}" class="w-full h-full object-cover">
+                    <img src="{{ asset('images/rice-straw.png') }}" class="w-full h-full object-cover">
 
                     <div class="absolute top-0 left-0 w-3/4 h-5">
                         <div class="w-full h-full bg-[#0B0B54]" style="clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);">
@@ -189,7 +189,7 @@
             <div class="w-full lg:w-auto">
 
                 <div class="relative h-[220px] sm:h-[260px] md:h-[292.87px] overflow-hidden">
-                    <img src="{{ asset('images/herosection.jpg') }}" class="w-full h-full object-cover">
+                    <img src="{{ asset('images/paper-straw.png') }}" class="w-full h-full object-cover">
 
                     <div class="absolute top-0 left-0 w-3/4 h-5">
                         <div class="w-full h-full bg-[#ED1C24]" style="clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);">
@@ -212,7 +212,7 @@
                                     Feature
                                 </th>
                                 <th class="px-4 md:px-6 py-4 text-left text-sm md:text-lg font-bold">
-                                    Rice Straws
+                                    Paper Straws
                                 </th>
                             </tr>
                         </thead>
@@ -257,7 +257,7 @@
                             </tr>
 
                             <tr class="bg-white">
-                                <td class="px-4 md:px-6 py-5 md:py-8">Brand ImageBrand Image</td>
+                                <td class="px-4 md:px-6 py-5 md:py-8">Brand Image</td>
                                 <td class="px-4 md:px-6 py-5 md:py-8">Common but less durable option</td>
                             </tr>
 

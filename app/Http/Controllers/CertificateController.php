@@ -9,88 +9,106 @@ use Illuminate\Support\Facades\Storage;
 class CertificateController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Store
      */
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title'=>'required|string',
-            'order'=>'required|integer|unique:tbl_certificate,order',
-            'image'=>'required|image|mimes:png,jpg,jpeg'
+            'title' => 'required|string',
+            'order' => 'required|integer|unique:tbl_certificate,order',
+
+            // multiple images
+            'images' => 'required|array',
+            'images.*' => 'image|mimes:png,jpg,jpeg'
         ]);
 
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('certificate', 'public');
-            $validated['image'] = $path;
+        $imagePaths = [];
+
+        // upload multiple images
+        if ($request->hasFile('images')) {
+
+            foreach ($request->file('images') as $image) {
+
+                $path = $image->store('certificate', 'public');
+
+                $imagePaths[] = $path;
+            }
         }
 
-        Certificate::create($validated);
+        Certificate::create([
+            'title' => $validated['title'],
+            'order' => $validated['order'],
+            'images' => $imagePaths
+        ]);
 
         return back()->with('success', 'Certificate created successfully!');
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
+     * Update
      */
     public function update(Request $request, string $id)
     {
         $certificate = Certificate::findOrFail($id);
 
         $validated = $request->validate([
-            'title'=>'required|string',
-            'order'=>'required|integer|unique:tbl_certificate,order,' . $certificate->id,
-            'image'=>'nullable|image|mimes:png,jpg,jpeg'
+            'title' => 'required|string',
+            'order' => 'required|integer|unique:tbl_certificate,order,' . $certificate->id,
+
+            'images.*' => 'nullable|image|mimes:png,jpg,jpeg',
+            'old_images' => 'nullable|array'
         ]);
 
-        // update image if new uploaded
-        if ($request->hasFile('image')) {
+        // remaining old images
+        $remainingImages = $request->old_images ?? [];
 
-            // delete old image
-            if ($certificate->image) {
-                Storage::disk('public')->delete($certificate->image);
+        // delete removed images
+        foreach ($certificate->images ?? [] as $oldImage) {
+
+            if (!in_array($oldImage, $remainingImages)) {
+
+                Storage::disk('public')->delete($oldImage);
             }
-
-            $path = $request->file('image')
-                ->store('certificate', 'public');
-
-            $validated['image'] = $path;
         }
 
-        $certificate->update($validated);
+        // upload new images
+        if ($request->hasFile('images')) {
 
-        return back()->with('success', 'Certificate updated');
+            foreach ($request->file('images') as $image) {
+
+                $path = $image->store('certificate', 'public');
+
+                $remainingImages[] = $path;
+            }
+        }
+
+        $certificate->update([
+            'title' => $validated['title'],
+            'order' => $validated['order'],
+            'images' => $remainingImages
+        ]);
+
+        return back()->with('success', 'Certificate updated!');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete
      */
     public function destroy(string $id)
     {
-         $certificate = Certificate::findOrFail($id);
+        $certificate = Certificate::findOrFail($id);
 
-        // delete image file
-        if ($certificate->image) {
-            Storage::disk('public')->delete($certificate->image);
+        // delete all images
+        if ($certificate->images) {
+
+            foreach ($certificate->images as $image) {
+
+                Storage::disk('public')->delete($image);
+            }
         }
 
         $certificate->delete();
 
-        return back()->with('success', 'Certificate deleted');
+        return back()->with('success', 'Certificate deleted!');
     }
 }

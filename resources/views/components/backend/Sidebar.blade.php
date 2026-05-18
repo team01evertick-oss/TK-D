@@ -4,6 +4,7 @@
         ['name' => 'About Us Page', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/about-us'],
         ['name' => 'Export Page', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/export'],
         ['name' => 'Business Activities Page', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/business-activities'],
+        ['name' => 'Blog Page', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/blog'],
         ['name' => 'Product', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/product'],
         ['name' => 'Gallery', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/gallery'],
         ['name' => 'Contact', 'icon' => 'M20 13V7a2 2 0 00-2-2H6a2 2 0 01-2-2v-4m16 0H4', 'url' => '/admin/contact'],

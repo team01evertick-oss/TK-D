@@ -27,9 +27,23 @@
             <div class="flex flex-col lg:flex-row items-center gap-12">
 
                 {{-- IMAGE --}}
-                <div class="w-full lg:w-1/2">
+                <div class="w-full lg:w-1/2 space-y-4">
 
-                    <img :src="currentImage" class="w-full h-[300px] md:h-[450px] object-cover shadow-lg">
+                    <!-- MAIN IMAGE -->
+                    <img :src="currentImage" class="w-full h-[300px] md:h-[450px] object-contain shadow-lg rounded-lg">
+
+                    <!-- THUMBNAILS -->
+                    <div class="flex gap-3 flex-wrap">
+
+                        <template x-for="(img, index) in currentImages" :key="index">
+
+                            <img :src="img" @click="selectImage(img)"
+                                class="w-20 h-20 object-cover cursor-pointer border-2 rounded-md"
+                                :class="selectedImage === img ? 'border-red-500' : 'border-gray-300'">
+
+                        </template>
+
+                    </div>
 
                 </div>
 
@@ -82,28 +96,24 @@
                                         'px-2 py-1 rounded-full border border-gray-300 cursor-pointer capitalize' :
                                         'px-2 py-1 rounded-full border border-gray-300 cursor-pointer capitalize'"
                                     :style="selectedColor === color ?
-                                        (color.toLowerCase() === 'white' ?
-                                            {
-                                                backgroundColor: '#000',
-                                                color: '#fff',
-                                                borderColor: '#000'
-                                            } :
-                                            {
-                                                backgroundColor: color,
-                                                color: '#fff',
-                                                borderColor: color
-                                            }) :
-                                        (color.toLowerCase() === 'white' ?
-                                            {
-                                                backgroundColor: '#fff',
-                                                color: '#000',
-                                                borderColor: '#ccc'
-                                            } :
-                                            {
-                                                backgroundColor: 'transparent',
-                                                color: '#000',
-                                                borderColor: '#ccc'
-                                            })"></span>
+                                        (color.toLowerCase() === 'white' ? {
+                                            backgroundColor: '#000',
+                                            color: '#fff',
+                                            borderColor: '#000'
+                                        } : {
+                                            backgroundColor: color,
+                                            color: '#fff',
+                                            borderColor: color
+                                        }) :
+                                        (color.toLowerCase() === 'white' ? {
+                                            backgroundColor: '#fff',
+                                            color: '#000',
+                                            borderColor: '#ccc'
+                                        } : {
+                                            backgroundColor: 'transparent',
+                                            color: '#000',
+                                            borderColor: '#ccc'
+                                        })"></span>
 
                             </template>
 
@@ -118,95 +128,128 @@
         </div>
     </div>
 
-    {{-- other products --}}
-    <div class="py-20 relative bg-[#F4F3F3]">
+    {{-- PAPER PRODUCT --}}
+    <div class="my-20 relative overflow-hidden">
 
-        <!-- SECTION TITLE -->
-        <h1 class="text-[30px] text-center text-[#0B0B54]">Other Products</h1>
+        {{-- TITLE --}}
+        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
-        <!-- GRID -->
-        <div class="container mx-auto px-5 pt-24 md:pt-30">
+            <div class="absolute inset-0 bg-[#ED1C24]
+        [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+            <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
+                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
+                    {{ $paper->title }}
+                </h1>
+            </div>
 
-                
+        </div>
 
-                {{-- Paper Cups & Food Packaging --}}
-                <div class="group">
+        <div class="container mx-auto px-5 pt-28">
 
-                    <div class="relative">
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
 
-                        <img src="https://th.bing.com/th/id/OIP.GseaIiM9XzUaT1IeS-1TTwHaE8?w=285&h=190&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"
-                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-cover"
-                            alt="Rice Flour Drinking Straws">
-                        <!-- TOP BAR -->
-                        <div
-                            class="absolute top-[-10px] right-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
-                        [clip-path:polygon(0_0,100%_0,100%_100%,10%_100%)]">
-                        </div>
+                {{-- LEFT --}}
+                <div class="w-full lg:w-1/2">
 
-                        <!-- BOTTOM BAR -->
-                        <div
-                            class="absolute bottom-[-10px] left-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
-                        [clip-path:polygon(0_0,90%_0,100%_100%,0_100%)]">
-                        </div>
+                    @php
+                        $paperImages = collect(json_decode($paper->images, true) ?? []);
+                    @endphp
 
-                    </div>
+                    {{-- MAIN IMAGE --}}
+                    <img id="paper-main-image" src="{{ asset('storage/' . ($paperImages[0] ?? '')) }}"
+                        class="w-full h-[400px] object-contain rounded-lg shadow-lg">
 
-                    <!-- INFO -->
-                    <div class="flex flex-col justify-center items-center gap-3 py-6 px-4">
+                    {{-- SUB IMAGES --}}
+                    <div class="grid grid-cols-5 gap-3 mt-5">
 
-                        <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Paper Cups & Food Packaging</p>
-
-                        {{-- <a href="/our-trading-products"
-                            class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
-                            Explore Product
-                        </a> --}}
+                        @foreach ($paperImages->take(5) as $img)
+                            <img src="{{ asset('storage/' . $img) }}"
+                                onclick="document.getElementById('paper-main-image').src=this.src"
+                                class="w-full h-24 object-cover rounded-lg border cursor-pointer hover:border-red-500 transition">
+                        @endforeach
 
                     </div>
 
                 </div>
 
-                {{-- Plastic Products (Recycled) --}}
-                <div class="group">
+                {{-- RIGHT --}}
+                <div class="w-full lg:w-1/2 space-y-6">
 
-                    <div class="relative">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#0B0B54]">
+                        Product Overview
+                    </h2>
 
-                        <img src="https://th.bing.com/th/id/OIP.GseaIiM9XzUaT1IeS-1TTwHaE8?w=285&h=190&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"
-                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-cover"
-                            alt="Rice Flour Drinking Straws">
-                        <!-- TOP BAR -->
-                        <div
-                            class="absolute top-[-10px] right-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
-                        [clip-path:polygon(0_0,100%_0,100%_100%,10%_100%)]">
-                        </div>
-
-                        <!-- BOTTOM BAR -->
-                        <div
-                            class="absolute bottom-[-10px] left-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
-                        [clip-path:polygon(0_0,90%_0,100%_100%,0_100%)]">
-                        </div>
-
-                    </div>
-
-                    <!-- INFO -->
-                    <div class="flex flex-col justify-center items-center gap-3 py-6 px-4">
-
-                        <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Plastic Products (Recycled)</p>
-
-                        {{-- <a href="/our-trading-products"
-                            class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
-                            Explore Product
-                        </a> --}}
-
-                    </div>
+                    <ul class="text-gray-600 leading-relaxed text-lg list-disc pl-6 space-y-2">
+                        <li>16oz</li>
+                        <li>16oz lid</li>
+                        <li>20oz</li>
+                        <li>20oz lid</li>
+                        <li>22oz</li>
+                        <li>22oz lid</li>
+                        <li>24oz</li>
+                        <li>24oz lid</li>
+                    </ul>
 
                 </div>
 
             </div>
 
+            {{-- OTHER IMAGES --}}
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-5 mt-10">
+
+                @foreach ($paperImages->skip(5) as $img)
+                    <img src="{{ asset('storage/' . $img) }}" class="w-full h-60 object-cover rounded-xl shadow-lg">
+                @endforeach
+
+            </div>
+
         </div>
+
     </div>
+
+    {{-- RECYCLED PRODUCT --}}
+    <div class="my-20 relative overflow-hidden">
+
+        {{-- TITLE --}}
+        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+
+            <div class="absolute inset-0 bg-[#ED1C24]
+        [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
+            </div>
+
+            <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
+                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
+                    {{ $recycled->title }}
+                </h1>
+            </div>
+
+        </div>
+
+        <div class="container mx-auto px-5 pt-28">
+
+            @php
+                $recycledImages = json_decode($recycled->images, true) ?? [];
+            @endphp
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                @foreach ($recycledImages as $img)
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+
+                        <img src="{{ asset('storage/' . $img) }}" class="w-full h-[300px] object-contain">
+
+                    </div>
+                @endforeach
+
+            </div>
+
+        </div>
+
+    </div>
+
+
 
     <!-- CTA SECTION -->
     <div class="relative text-white py-20 text-center overflow-hidden"
@@ -239,6 +282,9 @@
 
             products: data.products,
             selected: data.main,
+            selectedImage: '',
+            paper: data.paper,
+            recycled: data.recycled,
 
             selectedSize: data.main.size,
             selectedColor: JSON.parse(data.main.color)[0],
@@ -258,14 +304,29 @@
             },
 
             get currentImage() {
+                let images = JSON.parse(this.selected.images || '[]');
 
-                let images = JSON.parse(this.selected.images);
+                if (this.selectedImage) {
+                    return this.selectedImage;
+                }
 
                 if (images.length > 0) {
                     return '/storage/' + images[0];
                 }
 
                 return '';
+            },
+            get currentImages() {
+                try {
+                    let images = JSON.parse(this.selected.images || '[]');
+
+                    return images.map(img => '/storage/' + img);
+                } catch (e) {
+                    return [];
+                }
+            },
+            selectImage(img) {
+                this.selectedImage = img;
             },
 
             selectSize(size) {

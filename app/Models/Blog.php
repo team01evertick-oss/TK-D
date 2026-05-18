@@ -8,5 +8,9 @@ class Blog extends Model
 {
     protected $table = 'tbl_blog';
 
-    protected $fillable = ['title','description','order'];
+    protected $fillable = ['title','description','order','slug','short_description','image','images'];
+
+    protected $casts = [
+        'images' => 'array'
+    ];
 }

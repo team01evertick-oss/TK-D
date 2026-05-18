@@ -8,5 +8,9 @@ class Certificate extends Model
 {
     protected $table = 'tbl_certificate';
 
-    protected $fillable = ['title','image','order'];
+    protected $fillable = ['title','images','order'];
+
+    protected $casts = [
+    'images' => 'array',
+];
 }

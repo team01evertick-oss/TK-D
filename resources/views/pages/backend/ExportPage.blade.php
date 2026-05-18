@@ -152,10 +152,17 @@
                 {{-- HERO FORM --}}
                 <template x-if="type === 'hero'">
                     <form :action="actionUrl" method="POST" enctype="multipart/form-data" class="space-y-4">
-                        @csrf
-                        <template x-if="method === 'PUT'"><input type="hidden" name="_method" value="PUT"></template>
-                        <div>
-                            <label class="block text-sm font-semibold mb-1">Title</label>
+    @csrf
+
+    <template x-if="method === 'PUT'">
+        <input type="hidden" name="_method" value="PUT">
+    </template>
+
+    <!-- ADD THIS -->
+    <input type="hidden" name="page" x-model="form.page">
+
+    <div>
+        <label class="block text-sm font-semibold mb-1">Title</label>
                             <input type="text" name="title" x-model="form.title"
                                 class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-orange-500 outline-none">
                         </div>
@@ -176,7 +183,7 @@
                                     class="w-full p-2 border rounded-lg">
                             </div>
                         </div>
-                        
+
 
                         <div>
                             <label class="block text-sm font-semibold mb-1">Background Image</label>

@@ -158,8 +158,8 @@
                         </div>
 
                         <iframe
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1947.403888714006!2d104.00688138437803!3d12.52888975386584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310fa5e9bfa7bdd3%3A0x7dc60c94e465695d!2sTK%26D%20Manufacturing!5e0!3m2!1sen!2skh!4v1778837513476!5m2!1sen!2skh" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                            class="w-full h-56">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1947.403888714006!2d104.00688138437803!3d12.52888975386584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310fa5e9bfa7bdd3%3A0x7dc60c94e465695d!2sTK%26D%20Manufacturing!5e0!3m2!1sen!2skh!4v1778837513476!5m2!1sen!2skh" width="600" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
                         </iframe>
                     </div>
 

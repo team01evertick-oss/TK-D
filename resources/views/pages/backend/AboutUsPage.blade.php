@@ -194,7 +194,7 @@
                             <tr>
                                 <th>Title</th>
                                 <th>Order</th>
-                                <th>Image</th>
+                                <th>Images</th>
                                 <th class="text-right">Action</th>
                             </tr>
                         </thead>
@@ -208,8 +208,16 @@
                                     <td>{{ $certificate->order }}</td>
 
                                     <td>
-                                        <img src="{{ asset('storage/' . $certificate->image) }}"
-                                            class="w-20 h-20 object-cover rounded">
+                                        <div class="flex gap-2 flex-wrap">
+
+                                            @if ($certificate->images)
+                                                @foreach ($certificate->images as $image)
+                                                    <img src="{{ asset('storage/' . $image) }}"
+                                                        class="w-20 h-20 object-cover rounded border border-gray-700">
+                                                @endforeach
+                                            @endif
+
+                                        </div>
                                     </td>
 
                                     <td class="text-right space-x-2">
@@ -371,32 +379,81 @@
                     {{-- CERTIFICATE FORM --}}
                     <template x-if="type === 'certificate'">
 
-                        <div class="space-y-3">
+                        <div class="space-y-4">
 
+                            {{-- TITLE --}}
                             <div>
+
                                 <label class="block text-sm font-medium mb-1">
                                     Title
                                 </label>
 
                                 <input type="text" name="title" x-model="form.title"
                                     class="w-full border p-2 rounded">
+
                             </div>
 
+                            {{-- ORDER --}}
                             <div>
+
                                 <label class="block text-sm font-medium mb-1">
                                     Order
                                 </label>
 
                                 <input type="text" name="order" x-model="form.order"
                                     class="w-full border p-2 rounded">
+
                             </div>
 
+                            {{-- OLD IMAGES --}}
+                            <template x-if="form.images && form.images.length">
+
+                                <div>
+
+                                    <label class="block text-sm font-medium mb-3">
+                                        Current Images
+                                    </label>
+
+                                    <div class="flex flex-wrap gap-3">
+
+                                        <template x-for="(image,index) in form.images" :key="index">
+
+                                            <div class="relative">
+
+                                                <img :src="`/storage/${image}`"
+                                                    class="w-24 h-24 object-cover rounded border">
+
+                                                {{-- DELETE BUTTON --}}
+                                                <button type="button" @click="removeOldImage(index)"
+                                                    class="absolute -top-2 -right-2 bg-red-500 text-white w-6 h-6 rounded-full text-xs">
+
+                                                    ✕
+
+                                                </button>
+
+                                                {{-- KEEP IMAGE --}}
+                                                <input type="hidden" name="old_images[]" :value="image">
+
+                                            </div>
+
+                                        </template>
+
+                                    </div>
+
+                                </div>
+
+                            </template>
+
+                            {{-- NEW IMAGES --}}
                             <div>
+
                                 <label class="block text-sm font-medium mb-1">
-                                    Image
+                                    Upload New Images
                                 </label>
 
-                                <input type="file" name="image" class="w-full border p-2 rounded bg-white">
+                                <input type="file" name="images[]" multiple
+                                    class="w-full border p-2 rounded bg-white">
+
                             </div>
 
                         </div>
@@ -527,6 +584,9 @@
                     };
 
                     this.show = true;
+                },
+                removeOldImage(index) {
+                    this.form.images.splice(index, 1);
                 },
 
                 confirmDelete(formEl) {

@@ -125,12 +125,12 @@
                     <div class="grid grid-cols-2 gap-4 max-w-3xl">
 
                         <div>
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 09_59_44 AM.png') }}"
                                 class="w-full max-w-[268px] h-auto object-cover">
                         </div>
 
                         <div class="flex items-end">
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 10_01_55 AM.png') }}"
                                 class="w-full max-w-[188px] h-auto object-cover">
                         </div>
 
@@ -140,12 +140,12 @@
                     <div class="grid grid-cols-2 gap-4 max-w-3xl pt-5">
 
                         <div class="flex justify-end">
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 10_07_53 AM.png') }}"
                                 class="w-full max-w-[188px] h-auto object-cover">
                         </div>
 
                         <div>
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 10_05_42 AM.png') }}"
                                 class="w-full max-w-[273px] h-auto object-cover">
                         </div>
 
@@ -159,88 +159,127 @@
     </div>
 
     {{-- product overview --}}
-    <div class="my-20 relative flex items-center justify-center" x-data="productOverview({
-        products: @js($product),
-        main: @js($main)
-    })">
+<div x-data="productViewer({
+        products: {{ Js::from($products) }},
+        main: {{ Js::from($mainProduct) }}
+    })" class="my-20 relative overflow-hidden">
 
-        {{-- TITLE --}}
-        <div class="absolute top-0 right-0 w-2/3 md:w-1/3 overflow-hidden">
-            <div class="absolute inset-0 bg-[#ED1C24] [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)] scale-x-[-1]"></div>
+        {{-- SECTION TITLE --}}
+        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+
+            <div class="absolute inset-0 bg-[#ED1C24]
+            [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
+            </div>
 
             <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
-                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
-                    Product Overview
+                <h1 class="text-lg md:text-2xl font-bold text-white capitalize" x-text="selected.title">
                 </h1>
             </div>
+
         </div>
 
-        {{-- GRID --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-40 px-2">
+        {{-- CONTENT --}}
+        <div class="container mx-auto px-5 pt-28">
 
-            {{-- IMAGE --}}
-            <div class="relative w-[247px] h-[247px] overflow-hidden mx-auto">
-                <img :src="currentImage" class="w-full h-full object-cover">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
 
-                <div class="absolute top-0 left-0 w-[120px] h-5">
-                    <div class="w-full h-full bg-[#ED1C24]" style="clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%);">
+                {{-- IMAGE --}}
+                <div class="w-full lg:w-1/2 space-y-4">
+
+                    <!-- MAIN IMAGE -->
+                    <img :src="currentImage" class="w-full h-[300px] md:h-[450px] object-contain shadow-lg rounded-lg">
+
+                    <!-- THUMBNAILS -->
+                    <div class="flex gap-3 flex-wrap">
+
+                        <template x-for="(img, index) in currentImages" :key="index">
+
+                            <img :src="img" @click="selectImage(img)"
+                                class="w-20 h-20 object-cover cursor-pointer border-2 rounded-md"
+                                :class="selectedImage === img ? 'border-red-500' : 'border-gray-300'">
+
+                        </template>
+
                     </div>
+
                 </div>
 
-                <div class="absolute bottom-0 right-0 w-[120px] h-5">
-                    <div class="w-full h-full bg-[#ED1C24]" style="clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);">
+                {{-- DETAILS --}}
+                <div class="w-full lg:w-1/2 space-y-6">
+
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#0B0B54]">
+                        Features
+                    </h2>
+
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        100% biodegradable<br />
+                        Food-grade & safe<br />
+                        No taste impact<br />
+                        Strong in hot & cold drinks
+                    </p>
+
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#0B0B54]">
+                        Product Specifications
+                    </h2>
+
+                    {{-- SIZE --}}
+                    <div>
+                        <p class="mb-3">Sizes:</p>
+
+                        <div class="flex gap-3 flex-wrap">
+
+                            <template x-for="size in sizes" :key="size">
+
+                                <span @click="selectSize(size)" x-text="size"
+                                    :class="selectedSize === size ?
+                                        'px-2 py-1 rounded-full border border-red-500 text-red-500 cursor-pointer' :
+                                        'px-2 py-1 rounded-full border border-gray-300 cursor-pointer'"></span>
+
+                            </template>
+
+                        </div>
                     </div>
+
+                    {{-- COLOR --}}
+                    <div>
+                        <p class="mb-3">Colors:</p>
+
+                        <div class="flex gap-3 flex-wrap">
+
+                            <template x-for="color in colors" :key="color">
+
+                                <span @click="selectColor(color)" x-text="color"
+                                    :class="selectedColor === color ?
+                                        'px-2 py-1 rounded-full border border-gray-300 cursor-pointer capitalize' :
+                                        'px-2 py-1 rounded-full border border-gray-300 cursor-pointer capitalize'"
+                                    :style="selectedColor === color ?
+                                        (color.toLowerCase() === 'white' ? {
+                                            backgroundColor: '#000',
+                                            color: '#fff',
+                                            borderColor: '#000'
+                                        } : {
+                                            backgroundColor: color,
+                                            color: '#fff',
+                                            borderColor: color
+                                        }) :
+                                        (color.toLowerCase() === 'white' ? {
+                                            backgroundColor: '#fff',
+                                            color: '#000',
+                                            borderColor: '#ccc'
+                                        } : {
+                                            backgroundColor: 'transparent',
+                                            color: '#000',
+                                            borderColor: '#ccc'
+                                        })"></span>
+
+                            </template>
+
+                        </div>
+
+                    </div>
+
                 </div>
-            </div>
 
-            {{-- SPEC --}}
-            <div>
-                <p class="text-[30px] mb-5">Product Specifications</p>
-
-                {{-- SIZE --}}
-                <div class="mb-4">
-                    <p class="mb-2">Sizes:</p>
-
-                    <template x-for="size in sizes" :key="size">
-                        <span @click="selectSize(size)" class="px-3 py-1 border rounded-full cursor-pointer mr-2"
-                            :class="selectedSize === size ?
-                                'bg-[#ED1C24] text-white border-[#ED1C24]' :
-                                'border-gray-300'">
-                            <span x-text="size"></span>
-                        </span>
-                    </template>
-                </div>
-
-                {{-- COLOR --}}
-                <div>
-                    <p class="mb-2">Colors:</p>
-
-                    <template x-for="color in colors" :key="color">
-                        <span @click="selectColor(color)"
-                            class="px-3 py-1 border rounded-full cursor-pointer mr-2 capitalize"
-                            :style="selectedColor === color ?
-                                (color.toLowerCase() === 'white' ?
-                                    'background:black; color:white; border-color:black' :
-                                    'background:' + color + '; color:white; border-color:' + color) :
-                                (color.toLowerCase() === 'white' ?
-                                    'border-color:#ccc; background:white; color:black' :
-                                    'border-color:#ccc')">
-                            <span x-text="color"></span>
-                        </span>
-                    </template>
-                </div>
-            </div>
-
-            {{-- DESCRIPTION --}}
-            <div>
-                <p class="text-[30px] mb-5">Rice-Flour Straws</p>
-
-                <div>
-                    100% biodegradable<br />
-                    Food-grade & safe<br />
-                    Strong in hot & cold drinks<br />
-                    No taste impact
-                </div>
             </div>
 
         </div>
@@ -248,10 +287,10 @@
 
     {{-- why choose us --}}
 
-    <div class="my-20 relative">
+    <div class="mb-20 pt-40 relative">
 
         <!-- SECTION TITLE -->
-        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden z-20">
+        <div class="absolute top-58 left-0 w-2/3 md:w-1/3 overflow-hidden z-20">
 
             <div class="absolute inset-0 bg-[#ED1C24]" style="clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);">
             </div>
@@ -381,7 +420,9 @@
 
             {{-- Card 1 --}}
             <div class="flex flex-col gap-2">
-                <div class="bg-[#0B0B54] w-full h-[264px] relative flex items-end justify-center"></div>
+                <div class="  object-cover flex items-end justify-center"> <img
+                        src="{{ asset('images/Modern food-grade factory.jpg') }}" alt=""
+                        class="w-full h-[264px]"></div>
                 <div class="bg-[#0B0B54] flex items-center justify-center py-3">
                     <p class="text-white text-center">
                         Modern food-grade<br /> factory
@@ -391,7 +432,8 @@
 
             {{-- Card 2 --}}
             <div class="flex flex-col gap-2">
-                <div class="bg-[#0B0B54] w-full h-[264px] relative flex items-end justify-center"></div>
+                <div class="   flex items-end justify-center"><img src="{{ asset('images/Strict hygiene control.png') }}"
+                        alt="" class="w-full h-[264px] "></div>
                 <div class="bg-[#0B0B54] flex items-center justify-center py-3">
                     <p class="text-white text-center">
                         Strict hygiene<br /> control
@@ -401,7 +443,8 @@
 
             {{-- Card 3 --}}
             <div class="flex flex-col gap-2">
-                <div class="bg-[#0B0B54] w-full h-[264px] relative flex items-end justify-center"></div>
+                <div class="   flex items-end justify-center"><img src="{{ asset('images/International.JPG') }}"
+                        alt="" class="w-full h-[264px] "></div>
                 <div class="bg-[#0B0B54] flex items-center justify-center py-3">
                     <p class="text-white text-center">
                         International<br /> compliance
@@ -411,7 +454,8 @@
 
             {{-- Card 4 --}}
             <div class="flex flex-col gap-2">
-                <div class="bg-[#0B0B54] w-full h-[264px] relative flex items-end justify-center"></div>
+                <div class="   flex items-end justify-center"><img src="{{ asset('images/Quality inspection.JPG') }}"
+                        alt="" class="w-full h-[264px] "></div>
                 <div class="bg-[#0B0B54] flex items-center justify-center py-3">
                     <p class="text-white text-center">
                         Quality inspection<br /> before shipment
@@ -622,20 +666,134 @@
 
     });
 
-    function productOverview(data) {
+    function productOverview(products, main) {
+
+        return {
+            products: products ?? [],
+
+            selected: main ?? products[0] ?? null,
+
+            selectedSize: main?.size ?? products?.[0]?.size ?? null,
+
+            selectedColor: (() => {
+                try {
+                    return JSON.parse(main?.color ?? '[""]')[0];
+                } catch (e) {
+                    return '';
+                }
+            })(),
+
+            selectedImage: '',
+
+            // -------------------
+            // SIZES
+            // -------------------
+            get sizes() {
+                return [...new Set(this.products.map(p => p.size).filter(Boolean))];
+            },
+
+            // -------------------
+            // COLORS (based on size)
+            // -------------------
+            get colors() {
+                return this.products
+                    .filter(p => p.size === this.selectedSize)
+                    .map(p => {
+                        try {
+                            return JSON.parse(p.color ?? '[""]')[0];
+                        } catch {
+                            return '';
+                        }
+                    })
+                    .filter(Boolean);
+            },
+
+            // -------------------
+            // IMAGES
+            // -------------------
+            get imagesArray() {
+                try {
+                    return JSON.parse(this.selected?.images ?? '[]');
+                } catch {
+                    return [];
+                }
+            },
+
+            get currentImage() {
+                if (this.selectedImage) return this.selectedImage;
+
+                return this.imagesArray.length ?
+                    '/storage/' + this.imagesArray[0] :
+                    '';
+            },
+
+            get currentImages() {
+                return this.imagesArray.map(img => '/storage/' + img);
+            },
+
+            // -------------------
+            // ACTIONS
+            // -------------------
+            selectImage(img) {
+                this.selectedImage = img;
+            },
+
+            selectSize(size) {
+                this.selectedSize = size;
+
+                const match = this.products.find(p => p.size === size);
+
+                if (match) {
+                    this.selected = match;
+                    this.selectedColor = JSON.parse(match.color ?? '[""]')[0];
+                    this.selectedImage = '';
+                }
+            },
+
+            selectColor(color) {
+                this.selectedColor = color;
+
+                const match = this.products.find(p =>
+                    p.size === this.selectedSize &&
+                    (() => {
+                        try {
+                            return JSON.parse(p.color ?? '[""]')[0];
+                        } catch {
+                            return '';
+                        }
+                    })() === color
+                );
+
+                if (match) {
+                    this.selected = match;
+                    this.selectedImage = '';
+                }
+            }
+        }
+    }
+
+    function productViewer(data) {
 
         return {
 
             products: data.products,
-            selected: data.main ?? data.products[0],
-            selectedSize: (data.main ?? data.products[0])?.size,
-            selectedColor: JSON.parse((data.main ?? data.products[0])?.color || '[""]')[0],
+            selected: data.main,
+            selectedImage: '',
+            paper: data.paper,
+            recycled: data.recycled,
+
+            selectedSize: data.main.size,
+            selectedColor: JSON.parse(data.main.color)[0],
 
             get sizes() {
-                return [...new Set(this.products.map(p => p.size))];
+
+                return [...new Set(
+                    this.products.map(p => p.size)
+                )];
             },
 
             get colors() {
+
                 return this.products
                     .filter(p => p.size === this.selectedSize)
                     .map(p => JSON.parse(p.color)[0]);
@@ -644,19 +802,41 @@
             get currentImage() {
                 let images = JSON.parse(this.selected.images || '[]');
 
-                return images.length ?
-                    '/storage/' + images[0] :
-                    '';
+                if (this.selectedImage) {
+                    return this.selectedImage;
+                }
+
+                if (images.length > 0) {
+                    return '/storage/' + images[0];
+                }
+
+                return '';
+            },
+            get currentImages() {
+                try {
+                    let images = JSON.parse(this.selected.images || '[]');
+
+                    return images.map(img => '/storage/' + img);
+                } catch (e) {
+                    return [];
+                }
+            },
+            selectImage(img) {
+                this.selectedImage = img;
             },
 
             selectSize(size) {
 
                 this.selectedSize = size;
 
-                let matched = this.products.find(p => p.size === size);
+                let matched = this.products.find(p =>
+                    p.size === size
+                );
 
                 if (matched) {
+
                     this.selected = matched;
+
                     this.selectedColor = JSON.parse(matched.color)[0];
                 }
             },
@@ -665,15 +845,19 @@
 
                 this.selectedColor = color;
 
-                let matched = this.products.find(p =>
-                    p.size === this.selectedSize &&
-                    JSON.parse(p.color)[0] === color
-                );
+                let matched = this.products.find(p => {
+
+                    let productColor = JSON.parse(p.color)[0];
+
+                    return p.size === this.selectedSize &&
+                        productColor === color;
+                });
 
                 if (matched) {
                     this.selected = matched;
                 }
             }
+
         }
     }
 </script>

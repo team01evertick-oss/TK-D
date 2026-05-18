@@ -101,7 +101,7 @@
                         Manufacturing Process
                     </h3>
 
-                    <div class="space-y-2 text-sm leading-relaxed">
+                    <div class="space-y-2 text-sm leading-relaxed pb-3">
                         <p>• Raw material sourcing (local rice)</p>
                         <p>• Production with food-grade machinery</p>
                         <p>• Quality control</p>
@@ -110,11 +110,15 @@
                         <p>• Export-ready logistics</p>
                         <p>• International compliance</p>
                     </div>
+                    <a href="{{ url('/activity/manufacturing') }}"
+                        class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
+                        Find Out More
+                    </a>
 
                 </div>
             </div>
 
-            {{-- CARD 2--}}
+            {{-- CARD 2 --}}
             <div
                 class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
 
@@ -134,12 +138,16 @@
                     <div class="space-y-2 text-sm leading-relaxed">
                         <p>• Staff Training</p>
                     </div>
+                    <a href="{{ url('/activity/training') }}"
+                        class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
+                        Find Out More
+                    </a>
 
                 </div>
             </div>
 
 
-            {{-- CARD 3--}}
+            {{-- CARD 3 --}}
             <div
                 class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
 
@@ -161,6 +169,10 @@
                         <p>• Container export (Australia example)</p>
                         <p>• Global distribution network</p>
                     </div>
+                    <a href="{{ url('/activity/export') }}"
+                        class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
+                        Find Out More
+                    </a>
 
                 </div>
             </div>
@@ -179,7 +191,7 @@
                 <div class="bg-[#0B0B54] text-white p-6 flex-1 flex flex-col">
 
                     <h3 class="text-xl font-semibold mb-5">
-                        MCSR (Social Responsibility)
+                        CSR (Social Responsibility)
                     </h3>
 
                     <div class="space-y-2 text-sm leading-relaxed">
@@ -188,6 +200,9 @@
                         <p>• Environmental protection</p>
                         <p>• Sustainable manufacturing</p>
                     </div>
+                    <a href="{{ url('/activity/csr') }}" class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
+                        Find Out More
+                    </a>
 
                 </div>
             </div>

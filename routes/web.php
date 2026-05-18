@@ -15,6 +15,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TradingProductController;
+use App\Models\Blog;
 use App\Models\Certificate;
 use App\Models\Company;
 use App\Models\Export;
@@ -97,6 +98,16 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     Route::delete('/export/{id}',       [ExportController::class, 'destroy'])->name('export.delete');
     Route::get('/export/{id}/download', [ExportController::class, 'download'])->name('export.download');
 
+    // activities
+    Route::post('/activities/store', [ActivityController::class, 'store'])
+        ->name('activities.store');
+
+    Route::put('/activities/update/{id}', [ActivityController::class, 'update'])
+        ->name('activities.update');
+
+    Route::delete('/activities/delete/{id}', [ActivityController::class, 'destroy'])
+        ->name('activities.delete');
+
 });
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -133,7 +144,14 @@ Route::get('/our-trading-products', function () {
 
     $mainProduct = $products->first();
 
-    return view('pages.frontend.ProductPage', compact('products', 'mainProduct'));
+    $paper = Product::where('title', 'Paper cups & bowls')->first();
+
+    $recycled = Product::where('title', 'Recycled plastic cups')->first();
+
+    return view(
+        'pages.frontend.ProductPage',
+        compact('products', 'mainProduct', 'paper', 'recycled')
+    );
 });
 
 Route::get('/export', function() {
@@ -142,15 +160,15 @@ Route::get('/export', function() {
     $faq = Faq::where('page','export')->get();
     $export = Export::first();
 
-    $product = Product::where('title', 'Rice Flour Drinking Straws')->get();
-    $main = $product->first();
+    $products = Product::where('title', 'Rice Flour Drinking Straws')->get();
+    $mainProduct = $products->first();
 
     return view('pages.frontend.ExportPage', compact(
         'hero',
         'galleries',
         'faq',
-        'product',
-        'main',
+        'products',
+        'mainProduct',
         'export'
     ));
 });
@@ -161,7 +179,16 @@ Route::get('/business-activities', function() {
     return view('pages.frontend.ActivityPage',compact('hero'));
 });
 
-Route::get('/blog', function() {
+Route::get('/blog', function(){
+
+    $blog = Blog::orderBy('order','asc')->get();
+
+    return view('pages.frontend.Blog',compact('blog'));
+});
+
+Route::get('/blog/{slug}', [BlogController::class, 'show']);
+
+Route::get('/blog/1', function() {
     $hero = Herosection::where('page','home')->first();
 
     return view('pages.frontend.BlogPage',compact('hero'));
@@ -171,6 +198,9 @@ Route::get('/contact-us', function() {
     $hero = Herosection::where('page','home')->first();
     return view('pages.frontend.ContactUsPage',compact('hero'));
 });
+
+Route::get('/activity/{category}', [ActivityController::class, 'showByCategory']);
+Route::get('/activity/detail/{slug}', [ActivityController::class, 'show']);
 
 Route::get('/export/{id}/download', [ExportController::class, 'download'])->name('export.download');
 

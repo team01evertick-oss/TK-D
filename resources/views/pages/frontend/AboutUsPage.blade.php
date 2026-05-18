@@ -81,7 +81,7 @@
                     <div class="text-center">
 
                         <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[280px] object-cover">
+                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full ">
 
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
@@ -113,7 +113,7 @@
                     <div class="text-center">
 
                         <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[240px] object-cover">
+                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full  ">
 
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
@@ -145,7 +145,7 @@
                     <div class="w-full sm:w-[300px] text-center">
 
                         <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[240px] object-cover">
+                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full  ">
 
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
@@ -177,18 +177,50 @@
     {{-- certificate --}}
     <div class="bg-[#0B0B54] py-20">
 
-        <div class="container mx-auto px-10 flex flex-wrap gap-8 justify-center items-end">
+       <div class="container mx-auto px-10 space-y-16">
 
-            @foreach ($certificate as $item)
-                <div class="group">
-                    <img src="{{ asset('storage/' . $item->image) }}"
-                        class="h-[420px] w-auto object-contain
-                group-hover:scale-105 transition duration-300">
+    @foreach ($certificate as $item)
 
-                    <p class="mt-3 font-semibold text-white">{{ $item->title }}</p>
-                </div>
-            @endforeach
+        <div>
+
+            {{-- TITLE --}}
+            <div class="mb-8 text-center">
+
+                <h2 class="text-3xl font-bold text-white">
+                    {{ $item->title }}
+                </h2>
+
+                <div class="w-full h-2 bg-gray-400 mt-4 rounded-full"></div>
+
+            </div>
+
+            {{-- IMAGES --}}
+            <div class="flex flex-wrap gap-8 justify-center items-start">
+
+                @if ($item->images)
+
+                    @foreach ($item->images as $image)
+
+                        <div class="group">
+
+                            <img
+                                src="{{ asset('storage/' . $image) }}"
+                                class="h-[420px] w-auto object-contain
+                                group-hover:scale-105 transition duration-300">
+
+                        </div>
+
+                    @endforeach
+
+                @endif
+
+            </div>
+
         </div>
+
+    @endforeach
+
+</div>
 
     </div>
 
@@ -208,7 +240,7 @@
         </h2>
 
         <!-- BUTTON -->
-        <a href="/contact-us"
+        <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
             contact us
         </a>

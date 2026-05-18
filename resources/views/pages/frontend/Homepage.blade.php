@@ -151,8 +151,8 @@
 
                     <div class="relative">
 
-                        <img src="https://th.bing.com/th/id/OIP.GseaIiM9XzUaT1IeS-1TTwHaE8?w=285&h=190&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"
-                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-cover"
+                        <img src="{{ asset('images/photo_5_2026-05-02_11-08-44.jpg') }}"
+                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-contain"
                             alt="Rice Flour Drinking Straws">
                         <!-- TOP BAR -->
                         <div
@@ -171,7 +171,7 @@
                     <!-- INFO -->
                     <div class="flex flex-col justify-center items-center gap-3 py-6 px-4">
 
-                        <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Rice Flour Drinking Straws</p>
+                        <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Rice Straws</p>
 
                         <a href="/our-trading-products"
                             class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
@@ -187,8 +187,8 @@
 
                     <div class="relative">
 
-                        <img src="https://th.bing.com/th/id/OIP.GseaIiM9XzUaT1IeS-1TTwHaE8?w=285&h=190&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"
-                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-cover"
+                        <img src="{{ asset('images/1300ML-describe.jpg') }}"
+                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-contain"
                             alt="Rice Flour Drinking Straws">
                         <!-- TOP BAR -->
                         <div
@@ -223,8 +223,8 @@
 
                     <div class="relative">
 
-                        <img src="https://th.bing.com/th/id/OIP.GseaIiM9XzUaT1IeS-1TTwHaE8?w=285&h=190&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"
-                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-cover"
+                        <img src="{{ asset('images/coffe paper cup.jpg') }}"
+                            class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-contain"
                             alt="Rice Flour Drinking Straws">
                         <!-- TOP BAR -->
                         <div
@@ -278,13 +278,13 @@
 
                         {{-- TOP LEFT BIG --}}
                         <div>
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/us1.jpg') }}"
                                 class="w-full h-[180px] sm:h-[220px] lg:h-[260px] object-cover">
                         </div>
 
                         {{-- TOP RIGHT SMALL --}}
                         <div class="flex items-end">
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/us2.jpg') }}"
                                 class="w-3/4 h-[120px] sm:h-[150px] lg:h-[180px] object-cover">
                         </div>
 
@@ -295,13 +295,13 @@
 
                         {{-- BOTTOM LEFT SMALL --}}
                         <div class="flex justify-end">
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/us3.jpg') }}"
                                 class="w-3/4 h-[120px] sm:h-[150px] lg:h-[180px] object-cover">
                         </div>
 
                         {{-- BOTTOM RIGHT BIG --}}
                         <div>
-                            <img src="{{ asset('images/herosection.jpg') }}"
+                            <img src="{{ asset('images/us4.JPG') }}"
                                 class="w-full h-[180px] sm:h-[220px] lg:h-[260px] object-cover">
                         </div>
 
@@ -429,6 +429,50 @@
         pt-24 sm:pt-28 lg:pt-30
         pb-16 lg:pb-20">
 
+         {{-- CARD --}}
+            <div
+    class="
+    max-w-[264px]
+    mx-auto
+    relative flex items-end justify-center overflow-hidden rounded-xl
+">
+    <img
+        src="{{ asset('images/ISO & HACCP aligned.png') }}"
+        alt="ISO & HACCP aligned"
+        class="w-full h-[220px] sm:h-[240px] lg:h-[264px] object-cover"
+    >
+
+    {{-- Dark overlay --}}
+    <div class="absolute inset-0 bg-black/35"></div>
+
+    {{-- Text --}}
+    <p class="absolute bottom-5 text-white text-center px-3 text-lg font-semibold">
+        ISO & HACCP aligned
+    </p>
+</div>
+
+                     {{-- CARD --}}
+            <div
+    class="
+    max-w-[264px]
+    mx-auto
+    relative flex items-end justify-center overflow-hidden rounded-xl
+">
+    <img
+        src="{{ asset('images/Modern machinery.png') }}"
+        alt="ISO & HACCP aligned"
+        class="w-full h-[220px] sm:h-[240px] lg:h-[264px] object-cover"
+    >
+
+    {{-- Dark overlay --}}
+    <div class="absolute inset-0 bg-black/35"></div>
+
+    {{-- Text --}}
+    <p class="absolute bottom-5 text-white text-center px-3 text-lg font-semibold">
+        Modern machinery
+    </p>
+</div>
+
             {{-- CARD --}}
             <div
                 class="bg-[#0B0B54]
@@ -438,7 +482,7 @@
             relative flex items-end justify-center">
 
                 <p class="text-white text-center pb-5 px-3">
-                    ISO & HACCP aligned
+                    Reliable supply chain
                 </p>
             </div>
 
@@ -451,35 +495,11 @@
             relative flex items-end justify-center">
 
                 <p class="text-white text-center pb-5 px-3">
-                    ISO & HACCP aligned
+                    Export experience
                 </p>
             </div>
 
-            {{-- CARD --}}
-            <div
-                class="bg-[#0B0B54]
-            w-full max-w-[264px]
-            h-[220px] sm:h-[240px] lg:h-[264px]
-            mx-auto
-            relative flex items-end justify-center">
 
-                <p class="text-white text-center pb-5 px-3">
-                    ISO & HACCP aligned
-                </p>
-            </div>
-
-            {{-- CARD --}}
-            <div
-                class="bg-[#0B0B54]
-            w-full max-w-[264px]
-            h-[220px] sm:h-[240px] lg:h-[264px]
-            mx-auto
-            relative flex items-end justify-center">
-
-                <p class="text-white text-center pb-5 px-3">
-                    ISO & HACCP aligned
-                </p>
-            </div>
 
         </div>
     </div>
@@ -648,7 +668,7 @@
         </h2>
 
         <!-- BUTTON -->
-        <a href="/contact-us"
+        <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
             contact us
         </a>

@@ -60,7 +60,7 @@ class HeroSectionController extends Controller
         $validated = $request->validate([
             'title' => 'required|string',
             'sub_title' => 'required|string',
-            'background_image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'background_image' => 'nullable|image|mimes:png,jpg,jpeg,webp',
             'btn_primary_text' => 'required|string',
             'btn_primary_link' => 'required|string',
             'btn_secondary_text' => 'nullable|string',
