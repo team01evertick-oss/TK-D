@@ -186,13 +186,14 @@ Route::get('/blog', function(){
     return view('pages.frontend.Blog',compact('blog'));
 });
 
-Route::get('/blog/{slug}', [BlogController::class, 'show']);
 
-Route::get('/blog/1', function() {
+Route::get('/blog/rice-straw-vs-paper-straw', function() {
     $hero = Herosection::where('page','home')->first();
 
     return view('pages.frontend.BlogPage',compact('hero'));
 });
+
+Route::get('/blog/{slug}', [BlogController::class, 'show']);
 
 Route::get('/contact-us', function() {
     $hero = Herosection::where('page','home')->first();

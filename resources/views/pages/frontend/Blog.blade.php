@@ -40,7 +40,7 @@
                         </p>
 
                         {{-- BUTTON --}}
-                        <a href="{{ url('/blog/1') }}"
+                        <a href="{{ url('/blog/rice-straw-vs-paper-straw') }}"
                             class="mt-auto bg-[#0B0B54] w-full text-white text-center py-2 rounded hover:bg-red-600 transition">
 
                             View Details
