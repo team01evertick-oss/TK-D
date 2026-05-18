@@ -177,7 +177,7 @@
     {{-- certificate --}}
     <div class="bg-[#0B0B54] py-20">
 
-       <div class="container mx-auto px-10 space-y-16">
+       <div class="max-w-8xl container mx-auto px-10 space-y-16">
 
     @foreach ($certificate as $item)
 
@@ -195,7 +195,7 @@
             </div>
 
             {{-- IMAGES --}}
-            <div class="flex flex-wrap gap-8 justify-center items-start">
+            <div class="flex flex-wrap gap-8 justify-around items-start">
 
                 @if ($item->images)
 
