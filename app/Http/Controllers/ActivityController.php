@@ -49,7 +49,7 @@ class ActivityController extends Controller
             ->latest()
             ->get();
 
-        return view('pages.frontend.activity', compact('activities', 'category'));
+        return view('pages.frontend.Activity', compact('activities', 'category'));
     }
 
     /**
