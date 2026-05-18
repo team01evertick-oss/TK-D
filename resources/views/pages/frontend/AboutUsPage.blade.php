@@ -119,8 +119,7 @@
 
             <div class="flex flex-wrap justify-center gap-6 mt-10">
                 @foreach ($teams->slice(6, 3) as $member)
-                    <div class="w-full sm:w-[300px] text-center">
-
+                    <div class="text-center">
                         <div class="relative overflow-hidden">
                             <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 
@@ -136,7 +135,6 @@
                             <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
                             <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
                         </div>
-
                     </div>
                 @endforeach
             </div>

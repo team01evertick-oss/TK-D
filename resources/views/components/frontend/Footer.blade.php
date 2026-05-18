@@ -122,12 +122,19 @@
                             @endif
 
                             {{-- WhatsApp --}}
-                            @if ($company->whatsapp)
-                                <a href={{ $company->whatsapp }} target="_blank"
-                                    class="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366] hover:scale-110 transition duration-300">
-                                    <i class="fa-brands fa-whatsapp text-white"></i>
-                                </a>
-                            @endif
+                           @php
+    $whatsapp = preg_replace('/^0/', '855', $company->whatsapp);
+@endphp
+
+@if ($company->whatsapp)
+    <a href="https://api.whatsapp.com/send/?phone={{ $whatsapp }}&text=Hello+I+want+more+information&type=phone_number&app_absent=0"
+        target="_blank"
+        class="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366] hover:scale-110 transition duration-300">
+
+        <i class="fa-brands fa-whatsapp text-white"></i>
+
+    </a>
+@endif
 
                             {{-- Instagram --}}
                             @if ($company->instagram)
