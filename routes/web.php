@@ -38,6 +38,13 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     Route::get('/about-us', [AdminAboutUsController::class, 'index'])
             ->name('admin.about-us');
 
+    Route::get('/trading-product', function(){
+
+        $hero = Herosection::where('page', 'trading')->first();
+
+        return view('pages.backend.TradingProductpage',compact('hero'));
+    });
+
     Route::get('/product', [ProductController::class, 'index'])->name('admin.product');
 
     Route::get('/gallery', [GalleryController::class, 'index'])->name('admin.gallery');
@@ -145,6 +152,8 @@ Route::get('/about-us', function () {
 
 Route::get('/our-trading-products', function () {
 
+    $hero = Herosection::where('page', 'trading')->first();
+
     $products = Product::where('title', 'Rice Flour Drinking Straws')->get();
 
     $mainProduct = $products->first();
@@ -155,7 +164,7 @@ Route::get('/our-trading-products', function () {
 
     return view(
         'pages.frontend.ProductPage',
-        compact('products', 'mainProduct', 'paper', 'recycled')
+        compact('hero','products', 'mainProduct', 'paper', 'recycled')
     );
 });
 

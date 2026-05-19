@@ -401,9 +401,10 @@
 
                                 <option value="">Select Category</option>
 
-                                <option value="manufacturing">Manufacturing</option>
-                                <option value="training">Training</option>
-                                <option value="export">Export</option>
+                                <option value="manufacturing">Manufacturing Activities</option>
+                                <option value="training">Staff Training</option>
+                                <option value="relationship">Customer Relationship</option>
+                                <option value="export">Export & Distribution</option>
                                 <option value="csr">CSR</option>
 
                             </select>

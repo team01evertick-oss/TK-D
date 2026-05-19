@@ -1,6 +1,30 @@
 @extends('layouts.frontend.MainLayout')
 
 @section('content')
+    <!-- HERO -->
+    <div class="min-h-[85vh] lg:min-h-[93vh] bg-cover bg-center text-white relative flex items-center"
+        style="background-image: url('{{ asset('storage/' . $hero->background_image) }}');">
+
+        <div class="absolute inset-0 bg-black/40"></div>
+
+        <!-- HERO CONTENT -->
+        <div class="container mx-auto px-5 relative z-10 pt-20 pb-10 lg:pt-0">
+            <div class="max-w-2xl lg:w-1/2 flex flex-col gap-5 text-center md:text-left mx-auto lg:mx-0">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold leading-tight">
+                    {{ $hero->title }}
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl lg:text-[22px] leading-relaxed">
+                    {{ $hero->sub_title }}
+                </p>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="absolute bottom-[-45px] md:bottom-[-55px] left-1/2 -translate-x-1/2 w-full max-w-5xl px-4 lg:px-0">
+            <div id="tabButtons" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+            </div>
+        </div>
+    </div>
     {{-- MAIN PRODUCT --}}
     <div x-data="productViewer({
         products: {{ Js::from($products) }},
@@ -8,7 +32,7 @@
     })" class="my-20 relative overflow-hidden">
 
         {{-- SECTION TITLE --}}
-        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+        <div id="rice-straw" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
             <div class="absolute inset-0 bg-[#ED1C24]
             [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
@@ -132,7 +156,7 @@
     <div class="my-20 relative overflow-hidden">
 
         {{-- TITLE --}}
-        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+        <div id="paper" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
             <div class="absolute inset-0 bg-[#ED1C24]
         [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
@@ -178,18 +202,13 @@
                 <div class="w-full lg:w-1/2 space-y-6">
 
                     <h2 class="text-3xl md:text-4xl font-bold text-[#0B0B54]">
-                        Product Overview
+                        Product Specifications
                     </h2>
 
                     <ul class="text-gray-600 leading-relaxed text-lg list-disc pl-6 space-y-2">
                         <li>16oz</li>
-                        <li>16oz lid</li>
                         <li>20oz</li>
-                        <li>20oz lid</li>
                         <li>22oz</li>
-                        <li>22oz lid</li>
-                        <li>24oz</li>
-                        <li>24oz lid</li>
                     </ul>
 
                 </div>
@@ -213,7 +232,7 @@
     <div class="my-20 relative overflow-hidden">
 
         {{-- TITLE --}}
-        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+        <div id="recycled" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
             <div class="absolute inset-0 bg-[#ED1C24]
         [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">

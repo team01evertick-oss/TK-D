@@ -186,6 +186,27 @@ class BlogController extends Controller
         | GALLERY
         |--------------------------------------------------------------------------
         */
+        /*
+        |--------------------------------------------------------------------------
+        | REMOVE GALLERY
+        |--------------------------------------------------------------------------
+        */
+        if ($request->remove_gallery == 'true') {
+
+            if ($blog->images) {
+
+                foreach ($blog->images as $oldImage) {
+
+                    if (
+                        Storage::disk('public')->exists($oldImage)
+                    ) {
+                        Storage::disk('public')->delete($oldImage);
+                    }
+                }
+            }
+
+            $blog->images = [];
+        }
         if ($request->hasFile('images')) {
 
             if ($blog->images) {

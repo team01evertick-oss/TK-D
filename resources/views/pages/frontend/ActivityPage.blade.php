@@ -82,33 +82,31 @@
     </div>
 
     <div class="my-20">
-        <div class="container mx-auto px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-20">
+        <div class=" mx-auto  grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 px-10 py-20">
 
             {{-- CARD --}}
             <div
                 class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
 
                 {{-- IMAGE --}}
-                <div class="bg-[#0B0B54] h-[260px] relative">
+                <div class=" h-[260px] relative">
                     {{-- image here --}}
-                    {{-- <img src="" class="w-full h-full object-cover"> --}}
+                    <img src="{{ asset('images/Manufacturing Activities.jpg') }}"
+                        class="w-full h-full object-cover">
                 </div>
 
                 {{-- CONTENT --}}
                 <div class="bg-[#0B0B54] text-white p-6 flex-1 flex flex-col">
 
                     <h3 class="text-xl font-semibold mb-5">
-                        Manufacturing Process
+                        Manufacturing Activities
                     </h3>
 
                     <div class="space-y-2 text-sm leading-relaxed pb-3">
-                        <p>• Raw material sourcing (local rice)</p>
-                        <p>• Production with food-grade machinery</p>
-                        <p>• Quality control</p>
-                        <p>• Packaging & export</p>
-                        <p>• Daily production (add your number)</p>
-                        <p>• Export-ready logistics</p>
-                        <p>• International compliance</p>
+                        <p>From locally sourced Cambodian rice to export-ready products, TK&D follows a professional
+                            manufacturing process using food-grade machinery, strict quality control, reliable packaging,
+                            and international-standard logistics to ensure safe and sustainable production for global
+                            markets.</p>
                     </div>
                     <a href="{{ url('/activity/manufacturing') }}"
                         class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
@@ -123,22 +121,54 @@
                 class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
 
                 {{-- IMAGE --}}
-                <div class="bg-[#0B0B54] h-[260px] relative">
+                <div class="h-[260px] relative">
                     {{-- image here --}}
-                    {{-- <img src="" class="w-full h-full object-cover"> --}}
+                    <img src="{{ asset('images/Staff Training.JPG') }}" class="w-full h-full object-cover">
                 </div>
 
                 {{-- CONTENT --}}
                 <div class="bg-[#0B0B54] text-white p-6 flex-1 flex flex-col">
 
                     <h3 class="text-xl font-semibold mb-5">
-                        Customers Relationship & Trainings
+                        Staff Training
                     </h3>
 
                     <div class="space-y-2 text-sm leading-relaxed">
-                        <p>• Staff Training</p>
+                        <p>TK&D continuously invests in staff training and skill development to ensure high production
+                            standards, food safety awareness, operational efficiency, and consistent product quality across
+                            every stage of manufacturing.</p>
                     </div>
                     <a href="{{ url('/activity/training') }}"
+                        class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
+                        Find Out More
+                    </a>
+
+                </div>
+            </div>
+
+            {{-- CARD 2 --}}
+            <div
+                class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
+
+                {{-- IMAGE --}}
+                <div class="h-[260px] relative">
+                    {{-- image here --}}
+                    <img src="{{ asset('images/Customer Relationship.jpg') }}" class="w-full h-full object-cover">
+                </div>
+
+                {{-- CONTENT --}}
+                <div class="bg-[#0B0B54] text-white p-6 flex-1 flex flex-col">
+
+                    <h3 class="text-xl font-semibold mb-5">
+                        Customer Relationship
+                    </h3>
+
+                    <div class="space-y-2 text-sm leading-relaxed">
+                        <p>TK&D values long-term partnerships by providing responsive communication, reliable product
+                            supply, flexible OEM solutions, and dedicated support to meet the needs of distributors,
+                            retailers, and international buyers worldwide.</p>
+                    </div>
+                    <a href="{{ url('/activity/relationship') }}"
                         class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
                         Find Out More
                     </a>
@@ -152,9 +182,9 @@
                 class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
 
                 {{-- IMAGE --}}
-                <div class="bg-[#0B0B54] h-[260px] relative">
+                <div class="h-[260px] relative">
                     {{-- image here --}}
-                    {{-- <img src="" class="w-full h-full object-cover"> --}}
+                    <img src="{{ asset('images/Export & Distribution.JPG') }}" class="w-full h-full object-cover">
                 </div>
 
                 {{-- CONTENT --}}
@@ -165,9 +195,9 @@
                     </h3>
 
                     <div class="space-y-2 text-sm leading-relaxed">
-                        <p>• Local delivery</p>
-                        <p>• Container export (Australia example)</p>
-                        <p>• Global distribution network</p>
+                        <p>TK&D supports local and international distribution through reliable export logistics, scalable
+                            production capacity, and professional supply chain management tailored for global partners and
+                            wholesale buyers.</p>
                     </div>
                     <a href="{{ url('/activity/export') }}"
                         class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
@@ -182,23 +212,22 @@
                 class="bg-white shadow-lg overflow-hidden flex flex-col gap-4 hover:-translate-y-1 transition duration-300">
 
                 {{-- IMAGE --}}
-                <div class="bg-[#0B0B54] h-[260px] relative">
+                <div class="h-[260px] relative">
                     {{-- image here --}}
-                    {{-- <img src="" class="w-full h-full object-cover"> --}}
+                    <img src="{{ asset('images/CSR.png') }}" class="w-full h-full object-cover">
                 </div>
 
                 {{-- CONTENT --}}
                 <div class="bg-[#0B0B54] text-white p-6 flex-1 flex flex-col">
 
                     <h3 class="text-xl font-semibold mb-5">
-                        CSR (Social Responsibility)
+                        CSR
                     </h3>
 
                     <div class="space-y-2 text-sm leading-relaxed">
-                        <p>• Support farmers</p>
-                        <p>• Job creation</p>
-                        <p>• Environmental protection</p>
-                        <p>• Sustainable manufacturing</p>
+                        <p>TK&D is committed to sustainable business practices by supporting eco-friendly production,
+                            reducing plastic waste, and contributing to environmental responsibility and community
+                            well-being through sustainable solutions.</p>
                     </div>
                     <a href="{{ url('/activity/csr') }}" class="text-white bg-red-500 w-full py-1.5 mt-auto text-center">
                         Find Out More
@@ -225,7 +254,7 @@
         </h2>
 
         <!-- BUTTON -->
-        <a href="/contact-us"
+        <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
             contact us
         </a>

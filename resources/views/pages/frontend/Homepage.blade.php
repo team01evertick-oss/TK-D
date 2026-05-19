@@ -15,7 +15,7 @@
             </div>
 
             <div
-                class="relative z-10 px-5 md:pl-15 lg:pl-20 2xl:px-40 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm md:text-base">
+                class="relative z-10 px-5 md:pl-15 lg:pl-20 2xl:pl-40 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm md:text-base">
 
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-phone "></i>
@@ -151,7 +151,7 @@
 
                     <div class="relative">
 
-                        <img src="{{ asset('images/photo_5_2026-05-02_11-08-44.jpg') }}"
+                        <img src="{{ asset('images/Rice Straws.jpg') }}"
                             class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-contain"
                             alt="Rice Flour Drinking Straws">
                         <!-- TOP BAR -->
@@ -173,7 +173,7 @@
 
                         <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Rice Straws</p>
 
-                        <a href="/our-trading-products"
+                        <a href="/our-trading-products#rice-straw"
                             class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
                             Explore Product
                         </a>
@@ -209,7 +209,7 @@
 
                         <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Paper Cups & Food Packaging</p>
 
-                        <a href="/our-trading-products"
+                        <a href="/our-trading-products#paper"
                             class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
                             Explore Product
                         </a>
@@ -245,7 +245,7 @@
 
                         <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Plastic Products (Recycled)</p>
 
-                        <a href="/our-trading-products"
+                        <a href="/our-trading-products#recycled"
                             class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
                             Explore Product
                         </a>
@@ -693,7 +693,7 @@
         <!-- BUTTON -->
         <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
-            contact us
+            Request Quotation
         </a>
 
 

@@ -185,24 +185,59 @@
                             Main Image
                         </label>
 
-                        <input type="file" @change="form.image = $event.target.files[0]"
-                            class="w-full border p-2 rounded">
+                        <input type="file" @change="handleMainImagePreview($event)" class="w-full border p-2 rounded">
 
                         <p x-show="errors.image" x-text="errors.image" class="text-red-500 text-xs mt-1"></p>
 
                     </div>
+                    <div x-show="mainImagePreview" class="mt-4">
 
-                    {{-- GALLERY IMAGES --}}
+                        <div class="relative w-40">
+
+                            <img :src="mainImagePreview" class="w-40 h-32 object-cover rounded border">
+
+                            <button type="button" @click="removeMainImage()"
+                                class="absolute top-1 right-1 bg-red-500 text-white w-6 h-6 rounded-full text-xs">
+                                ✕
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
                     <div class="mb-4">
 
                         <label class="font-bold block mb-1">
                             Gallery Images
                         </label>
 
-                        <input type="file" multiple @change="form.images = [...$event.target.files]"
+                        <input type="file" multiple @change="handleGalleryPreview($event)"
                             class="w-full border p-2 rounded">
 
-                        <p x-show="errors.images" x-text="errors.images" class="text-red-500 text-xs mt-1"></p>
+                        <p x-show="errors.images" x-text="errors.images" class="text-red-500 text-xs mt-1">
+                        </p>
+
+                        {{-- PREVIEW --}}
+                        <div x-show="galleryPreview.length > 0" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+
+                            <template x-for="(img, index) in galleryPreview" :key="index">
+
+                                <div class="relative border rounded overflow-hidden">
+
+                                    <img :src="img" class="w-full h-32 object-cover">
+
+                                    {{-- REMOVE BUTTON --}}
+                                    <button type="button" @click="removeGallery(index)"
+                                        class="absolute top-1 right-1 bg-red-500 text-white w-6 h-6 rounded-full text-xs">
+                                        ✕
+                                    </button>
+
+                                </div>
+
+                            </template>
+
+                        </div>
 
                     </div>
 
@@ -251,17 +286,21 @@
                 toast: '',
 
                 editorInstance: null,
+                galleryPreview: [],
+                mainImagePreview: '',
+                existingGallery: [],
 
                 errors: {},
 
                 form: {
-                    title: '',
-                    short_description: '',
-                    description: '',
-                    order: '',
-                    image: null,
-                    images: [],
-                },
+    title: '',
+    short_description: '',
+    description: '',
+    order: '',
+    image: null,
+    images: [],
+    remove_gallery: false,
+},
 
                 // ================= INIT CKEDITOR =================
                 initEditor(content = '') {
@@ -340,19 +379,18 @@
                 },
 
                 // ================= EDIT =================
+                // ================= EDIT =================
                 openEdit(blog) {
 
                     this.resetForm();
 
                     this.method = 'PUT';
 
-                    this.actionUrl =
-                        `/admin/blog/${blog.id}`;
+                    this.actionUrl = `/admin/blog/${blog.id}`;
 
                     this.modalTitle = 'Edit Blog';
 
-                    this.form.title =
-                        blog.title || '';
+                    this.form.title = blog.title || '';
 
                     this.form.short_description =
                         blog.short_description || '';
@@ -363,11 +401,48 @@
                     this.form.order =
                         blog.order || '';
 
+                    // MAIN IMAGE PREVIEW
+                    if (blog.image) {
+
+                        this.mainImagePreview =
+                            `/storage/${blog.image}`;
+
+                    }
+
+                    // GALLERY PREVIEW
+                    if (blog.images && blog.images.length > 0) {
+
+    this.galleryPreview = blog.images.map(img =>
+        `/storage/${img}`
+    );
+
+}
+
                     this.show = true;
 
                     this.initEditor(
                         this.form.description
                     );
+
+                },
+                handleMainImagePreview(event) {
+
+                    const file = event.target.files[0];
+
+                    if (!file) return;
+
+                    this.form.image = file;
+
+                    this.mainImagePreview =
+                        URL.createObjectURL(file);
+
+                },
+
+                removeMainImage() {
+
+                    this.form.image = null;
+
+                    this.mainImagePreview = '';
 
                 },
 
@@ -385,12 +460,70 @@
                         images: [],
                     };
 
+                    this.galleryPreview = [];
+                    this.mainImagePreview = '';
+
+                    this.existingGallery = [];
+
+
                 },
 
                 // ================= CLOSE =================
                 closeModal() {
 
                     this.show = false;
+
+                },
+                handleGalleryPreview(event) {
+
+                    const files = [...event.target.files];
+
+                    this.form.images = files;
+
+                    this.galleryPreview = [];
+
+                    files.forEach(file => {
+
+                        this.galleryPreview.push(
+                            URL.createObjectURL(file)
+                        );
+
+                    });
+
+                },
+
+                removeGallery(index) {
+
+    this.form.images.splice(index, 1);
+
+    this.galleryPreview.splice(index, 1);
+
+    // if all previews removed
+    if (this.galleryPreview.length === 0) {
+
+        this.form.remove_gallery = true;
+
+    }
+
+},
+                handleMainImagePreview(event) {
+
+                    const file = event.target.files[0];
+
+                    if (!file) return;
+
+                    this.form.image = file;
+
+                    this.mainImagePreview =
+                        URL.createObjectURL(file);
+
+                },
+
+                removeMainImage() {
+
+                    this.form.image = null;
+
+                    this.mainImagePreview = '';
 
                 },
 
@@ -448,6 +581,11 @@
                         this.form.order
                     );
 
+                    fd.append(
+    'remove_gallery',
+    this.form.remove_gallery
+);
+
                     if (this.form.image) {
 
                         fd.append(
@@ -469,6 +607,7 @@
                         });
 
                     }
+
 
                     this.loading = true;
 
@@ -545,7 +684,7 @@
                             console.error(data);
 
                             alert(
-                                
+
                                 'Something went wrong.'
                             );
 

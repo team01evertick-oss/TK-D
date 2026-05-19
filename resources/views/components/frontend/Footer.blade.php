@@ -6,10 +6,29 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
 
             {{-- LEFT --}}
-            <div class="flex items-center justify-center">
+            <div class="flex flex-col gap-6 items-center  justify-around w-full">
 
+                {{-- LOGO --}}
                 <img src="{{ asset('images/logo.jpg') }}" alt="logo"
-                    class="w-[220px] sm:w-[280px] md:w-[340px] lg:w-[374px] h-auto object-contain">
+                    class="w-[140px] sm:w-[180px] h-auto object-contain">
+
+                {{-- MAP --}}
+                <div class="w-full">
+
+                    <p class="text-2xl md:text-3xl font-bold text-white py-5 text-center lg:text-left">
+                        Map
+                    </p>
+
+                    <div class="w-full h-[250px] lg:h-[340px] xl:h-[250px] 2xl:h-[210px] rounded-lg overflow-hidden">
+
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1947.403888714006!2d104.00688138437803!3d12.52888975386584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310fa5e9bfa7bdd3%3A0x7dc60c94e465695d!2sTK%26D%20Manufacturing!5e0!3m2!1sen!2skh!4v1778837513476!5m2!1sen!2skh"
+                            class="w-full h-full" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -86,9 +105,9 @@
 
                             <p>{{ $company->tel }}</p>
 
-                            <p class="break-all">
+                            {{-- <p class="break-all">
                                 {{ $company->email }}
-                            </p>
+                            </p> --}}
 
                             {{-- <p class="break-all">
                                 www.tkd.manufacturing.com
@@ -122,25 +141,26 @@
                             @endif
 
                             {{-- WhatsApp --}}
-                           @php
-    $whatsapp = preg_replace('/^0/', '855', $company->whatsapp);
-@endphp
+                            @php
+                                $whatsapp = preg_replace('/^0/', '855', $company->whatsapp);
+                            @endphp
 
-@if ($company->whatsapp)
-    <a href="https://api.whatsapp.com/send/?phone={{ $whatsapp }}&text=Hello+I+want+more+information&type=phone_number&app_absent=0"
-        target="_blank"
-        class="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366] hover:scale-110 transition duration-300">
+                            @if ($company->whatsapp)
+                                <a href="https://api.whatsapp.com/send/?phone={{ $whatsapp }}&text=Hello+I+want+more+information&type=phone_number&app_absent=0"
+                                    target="_blank"
+                                    class="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366] hover:scale-110 transition duration-300">
 
-        <i class="fa-brands fa-whatsapp text-white"></i>
+                                    <i class="fa-brands fa-whatsapp text-white"></i>
 
-    </a>
-@endif
+                                </a>
+                            @endif
 
-                            {{-- Instagram --}}
-                            @if ($company->instagram)
-                                <a href={{ $company->instagram }} target="_blank"
+                            {{-- Email --}}
+                            @if ($company->email)
+                                <a href="mailto:{{ $company->email }}"
                                     class="w-10 h-10 flex items-center justify-center rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 hover:scale-110 transition duration-300">
-                                    <i class="fa-brands fa-instagram text-white"></i>
+
+                                    <i class="fa-solid fa-envelope text-white"></i>
                                 </a>
                             @endif
 

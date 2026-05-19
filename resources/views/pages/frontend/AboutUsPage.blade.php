@@ -95,13 +95,13 @@
                 @endforeach
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-                @foreach ($teams->slice(2, 4) as $member)
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6 mt-10">
+                @foreach ($teams->slice(2, 3) as $member)
                     <div class="text-center">
                         <div class="relative overflow-hidden">
                             <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 
-                            <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
+                            <div class="absolute bottom-0 md:bottom-20 lg:bottom-6.5 xl:bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
                                     class="absolute inset-0 bg-[#ED1C24]
                         [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
@@ -117,13 +117,13 @@
                 @endforeach
             </div>
 
-            <div class="flex flex-wrap justify-center gap-6 mt-10">
-                @foreach ($teams->slice(6, 3) as $member)
+            <div class="grid grid-cols-4 gap-6 mt-10">
+                @foreach ($teams->slice(5, 4) as $member)
                     <div class="text-center">
                         <div class="relative overflow-hidden">
                             <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 
-                            <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
+                            <div class="absolute bottom-0 md:bottom-[118px] lg:bottom-18.5 xl:bottom-8 2xl:bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
                                 <div
                                     class="absolute inset-0 bg-[#ED1C24]
                         [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
@@ -205,7 +205,7 @@
         <!-- BUTTON -->
         <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
-            contact us
+            Request Quotation
         </a>
 
 

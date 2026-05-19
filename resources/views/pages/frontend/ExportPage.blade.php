@@ -117,7 +117,7 @@
             </div>
 
             {{-- images --}}
-            <div class="w-full flex justify-center">
+            <div class="w-full flex justify-center py-10">
 
                 <div>
 
@@ -125,13 +125,11 @@
                     <div class="grid grid-cols-2 gap-4 max-w-3xl">
 
                         <div>
-                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 09_59_44 AM.png') }}"
-                                class="w-full max-w-[268px] h-auto object-cover">
+                            <img src="{{ asset('images/serve1.jpg') }}" class="w-full max-w-[268px] h-auto object-cover">
                         </div>
 
                         <div class="flex items-end">
-                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 10_01_55 AM.png') }}"
-                                class="w-full max-w-[188px] h-auto object-cover">
+                            <img src="{{ asset('images/serve2.jpg') }}" class="w-full max-w-[188px] h-auto object-cover">
                         </div>
 
                     </div>
@@ -139,14 +137,12 @@
                     {{-- ROW 2 --}}
                     <div class="grid grid-cols-2 gap-4 max-w-3xl pt-5">
 
-                        <div class="flex justify-end">
-                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 10_07_53 AM.png') }}"
-                                class="w-full max-w-[188px] h-auto object-cover">
+                        <div class="flex justify-end items-start">
+                            <img src="{{ asset('images/serve3.jpg') }}" class="w-full max-w-[250px] h-auto object-contain">
                         </div>
 
                         <div>
-                            <img src="{{ asset('images/ChatGPT Image May 16, 2026, 10_05_42 AM.png') }}"
-                                class="w-full max-w-[273px] h-auto object-cover">
+                            <img src="{{ asset('images/serve4.jpg') }}" class="w-auto h-[300px] object-contain">
                         </div>
 
                     </div>
@@ -159,7 +155,7 @@
     </div>
 
     {{-- product overview --}}
-<div x-data="productViewer({
+    <div x-data="productViewer({
         products: {{ Js::from($products) }},
         main: {{ Js::from($mainProduct) }}
     })" class="my-20 relative overflow-hidden">
@@ -534,31 +530,179 @@
     </div>
 
     {{-- form --}}
-    <div class="max-w-7xl container mx-auto my-20 px-2">
-        <p class="text-center text-red-500 text-[40px] mb-10 font-bold">Form</p>
+    <div class="max-w-7xl container mx-auto my-20 px-4 sm:px-5">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <p class="text-center text-red-500 text-3xl md:text-[40px] mb-10 font-bold">
+            Form
+        </p>
 
-            <input type="text" placeholder="Full Name" class="w-full py-2 bg-[#0B0B54] text-white px-3 outline-none">
 
-            <input type="email" placeholder="Email" class="w-full py-2 bg-[#0B0B54] text-white px-3 outline-none">
+        <form action="{{ route('contact.store') }}" method="POST">
+            @csrf
 
-            <input type="text" placeholder="Company Name"
-                class="w-full py-2 bg-[#0B0B54] text-white px-3 outline-none">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
 
-            <input type="text" placeholder="WhatsApp" class="w-full py-2 bg-[#0B0B54] text-white px-3 outline-none">
+                {{-- FULL NAME --}}
+                <div>
+                    <input type="text" name="fullname" placeholder="Full Name" value="{{ old('fullname') }}"
+                        class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
 
-            <select class="w-full py-2 bg-[#0B0B54] text-white px-3 outline-none">
-                <option value="" disabled selected>Select Country</option>
-                <option value="cambodia">Cambodia</option>
-            </select>
+                    @error('fullname')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <select class="w-full py-2 bg-[#0B0B54] text-white px-3 outline-none">
-                <option value="" disabled selected>Select Product</option>
-                <option value="rice-straw">Rice straw</option>
-            </select>
+                {{-- COMPANY --}}
+                <div>
+                    <input type="text" name="company" placeholder="Company Name" value="{{ old('company') }}"
+                        class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
 
-        </div>
+                    @error('company')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- COUNTRY --}}
+                <div class="md:col-span-2">
+                    <select name="country" class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
+
+                        <option value="">Select Country</option>
+
+                        @php
+                            $countries = [
+                                'Afghanistan',
+                                'Albania',
+                                'Algeria',
+                                'Andorra',
+                                'Angola',
+                                'Antigua and Barbuda',
+                                'Argentina',
+                                'Armenia',
+                                'Australia',
+                                'Austria',
+                                'Azerbaijan',
+                                'Bahamas',
+                                'Bahrain',
+                                'Bangladesh',
+                                'Barbados',
+                                'Belarus',
+                                'Belgium',
+                                'Belize',
+                                'Benin',
+                                'Bhutan',
+                                'Bolivia',
+                                'Bosnia and Herzegovina',
+                                'Botswana',
+                                'Brazil',
+                                'Brunei',
+                                'Bulgaria',
+                                'Cambodia',
+                                'Canada',
+                                'China',
+                                'France',
+                                'Germany',
+                                'India',
+                                'Indonesia',
+                                'Italy',
+                                'Japan',
+                                'Malaysia',
+                                'Philippines',
+                                'Singapore',
+                                'South Korea',
+                                'Thailand',
+                                'United Kingdom',
+                                'United States',
+                                'Vietnam',
+                            ];
+                        @endphp
+
+                        @foreach ($countries as $country)
+                            <option value="{{ $country }}" {{ old('country') == $country ? 'selected' : '' }}>
+                                {{ $country }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @error('country')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- EMAIL --}}
+                <div>
+                    <input type="email" name="email" placeholder="Email" value="{{ old('email') }}"
+                        class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
+
+                    @error('email')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- WHATSAPP --}}
+                <div>
+                    <input type="text" name="whatsapp" placeholder="WhatsApp" value="{{ old('whatsapp') }}"
+                        class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
+
+                    @error('whatsapp')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- PRODUCT --}}
+                <div class="md:col-span-2">
+                    <select name="product" class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
+
+                        <option value="">Select Product</option>
+
+                        <option value="Rice-Flour Straws">
+                            Rice-Flour Straws
+                        </option>
+
+                        <option value="Paper Cups & Bowls">
+                            Paper Cups & Bowls
+                        </option>
+
+                        <option value="Recycled Plastic Cups">
+                            Recycled Plastic Cups
+                        </option>
+
+                    </select>
+
+                    @error('product')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- QTY --}}
+                <div class="md:col-span-2">
+                    <input type="number" name="qty" placeholder="Quantity" value="{{ old('qty') }}"
+                        class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none">
+
+                    @error('qty')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- MESSAGE --}}
+                <div class="md:col-span-2">
+                    <textarea name="message" rows="5" placeholder="Your Message"
+                        class="w-full py-3 bg-[#0B0B54] text-white px-3 outline-none resize-none">{{ old('message') }}</textarea>
+
+                    @error('message')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- BUTTON --}}
+                <div class="md:col-span-2">
+                    <button type="submit"
+                        class="w-full bg-red-500 hover:bg-red-600 transition duration-300 text-white py-3 font-semibold">
+                        Request Quotation
+                    </button>
+                </div>
+
+            </div>
+        </form>
     </div>
 
     {{-- gallery --}}
@@ -630,7 +774,7 @@
         </h2>
 
         <!-- BUTTON -->
-        <a href="/contact-us"
+        <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
             contact us
         </a>

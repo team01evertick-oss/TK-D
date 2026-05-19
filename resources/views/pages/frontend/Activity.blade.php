@@ -13,23 +13,28 @@
 
             @forelse ($activities as $activity)
 
-                <div class="group">
+                <div class="group relative">
+                    <!-- TOP BAR -->
+                    <div
+                        class="absolute top-[-10px] right-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
+                        [clip-path:polygon(0_0,100%_0,100%_100%,10%_100%)]">
+                    </div>
 
-                    <div class="relative">
+                    <!-- BOTTOM BAR -->
+                    <div
+                        class="absolute bottom-[168px] left-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
+                        [clip-path:polygon(0_0,90%_0,100%_100%,0_100%)]">
+                    </div>
 
-                        <img  src="{{ asset('storage/' . $activity->image) }}"
+                    <div class="relative overflow-hidden">
+
+                        <img src="{{ asset('storage/' . $activity->image) }}"
                             class="w-full h-[220px] sm:h-[260px] md:h-[300px] object-contain"
                             alt="Rice Flour Drinking Straws">
-                        <!-- TOP BAR -->
-                        <div
-                            class="absolute top-[-10px] right-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
-                        [clip-path:polygon(0_0,100%_0,100%_100%,10%_100%)]">
-                        </div>
-
-                        <!-- BOTTOM BAR -->
-                        <div
-                            class="absolute bottom-[-10px] left-0 w-[85%] h-[22px] bg-[#0B0B54] z-50 transition-all duration-500 group-hover:w-[90%] group-hover:bg-[#ED1C24]
-                        [clip-path:polygon(0_0,90%_0,100%_100%,0_100%)]">
+                        {{-- BLUR BACKGROUND IMAGE --}}
+                        <div class="absolute inset-0 scale-110">
+                            <img src="{{ asset('storage/' . $activity->image) }}" alt="blur background"
+                                class="w-full h-full object-cover blur-sm opacity-40">
                         </div>
 
                     </div>
@@ -38,8 +43,8 @@
                     <div class="flex flex-col justify-center items-center gap-3 py-6 px-4">
 
                         <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">{{ $activity->title }}</p>
-                        <p class="text-sm text-gray-600 mb-4">
-                            {{ Str::limit($activity->short_description, 100) }}
+                        <p class="text-sm text-gray-600 mb-4 line-clamp-2">
+                            {{ $activity->short_description }}
                         </p>
 
                         {{-- BUTTON --}}
