@@ -7,6 +7,43 @@
 
         <div class="absolute inset-0 bg-black/40"></div>
 
+        <!-- RED STRIP -->
+        <div class="absolute bottom-0 right-0 w-full lg:w-8/10 overflow-hidden">
+
+            <div class="absolute inset-0 bg-[#ED1C24]
+        [clip-path:polygon(10%_0,100%_0,100%_100%,0_100%)]">
+            </div>
+
+            <div
+                class="relative z-10 px-5 md:pl-15 lg:pl-20 2xl:pl-40 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm md:text-base">
+
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-phone "></i>
+                    <p class="break-all">{{ $company->tel }}</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-envelope "></i>
+                    <p class="break-all">{{ $company->email }}</p>
+                </div>
+
+                {{-- <div class="flex items-center gap-2 text-center md:text-left">
+                    <i class="fa-solid fa-bullhorn "></i>
+                    <p class="text-xs md:text-sm lg:text-base">
+                        {{ $company->description }}
+                    </p>
+                </div> --}}
+
+                <div class="flex items-center gap-2 text-center md:text-left">
+                    <i class="fa-solid fa-location-dot text-white"></i>
+                    <p class="text-xs md:text-sm lg:text-base">
+                        {{ $company->location }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
         <!-- HERO CONTENT -->
         <div class="container mx-auto px-5 relative z-10 pt-20 pb-10 lg:pt-0">
             <div class="max-w-2xl lg:w-1/2 flex flex-col gap-5 text-center md:text-left mx-auto lg:mx-0">
@@ -16,6 +53,25 @@
                 <p class="text-base sm:text-lg md:text-xl lg:text-[22px] leading-relaxed">
                     {{ $hero->sub_title }}
                 </p>
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 w-full">
+                    @if ($hero->btn_primary_text)
+                        <a href={{ $hero->btn_primary_link }}
+                            class="w-full sm:w-auto px-6 py-3 border border-[#ED1C24]
+                          bg-white text-[#ED1C24] font-semibold text-center capitalize">
+                            {{ $hero->btn_primary_text }}
+                        </a>
+                    @endif
+
+                    @if ($hero->btn_secondary_text)
+                        <a href={{ $hero->btn_secondary_link }}
+                            class="w-full sm:w-auto px-6 py-3 border border-[#ED1C24]
+                          bg-white text-[#ED1C24] font-semibold text-center capitalize">
+                            {{ $hero->btn_secondary_text }}
+                        </a>
+                    @endif
+
+                </div>
             </div>
         </div>
 

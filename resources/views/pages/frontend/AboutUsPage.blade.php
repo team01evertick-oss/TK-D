@@ -76,7 +76,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
                 @foreach ($teams->slice(0, 2) as $member)
-                    <div class="text-center">
+                    <div class="text-center border">
                         <div class="relative overflow-hidden">
                             <img src="{{ asset('storage/' . $member->image) }}" class="w-full  object-contain">
                             <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
@@ -97,7 +97,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6 mt-10">
                 @foreach ($teams->slice(2, 3) as $member)
-                    <div class="text-center">
+                    <div class="text-center border">
                         <div class="relative overflow-hidden">
                             <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 
@@ -119,7 +119,7 @@
 
             <div class="grid grid-cols-4 gap-6 mt-10">
                 @foreach ($teams->slice(5, 4) as $member)
-                    <div class="text-center">
+                    <div class="text-center border">
                         <div class="relative overflow-hidden">
                             <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
 

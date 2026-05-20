@@ -15,24 +15,24 @@
             </div>
 
             <div
-                class="relative z-10 px-5 md:pl-15 lg:pl-20 2xl:px-40 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm md:text-base">
+                class="relative z-10 px-5 md:pl-15 lg:pl-20 2xl:pl-40 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm md:text-base">
 
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-phone"></i>
+                    <i class="fa-solid fa-phone "></i>
                     <p class="break-all">{{ $company->tel }}</p>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-envelope"></i>
+                    <i class="fa-solid fa-envelope "></i>
                     <p class="break-all">{{ $company->email }}</p>
                 </div>
 
-                <div class="flex items-center gap-2 text-center md:text-left">
-                    <i class="fa-solid fa-bullhorn"></i>
+                {{-- <div class="flex items-center gap-2 text-center md:text-left">
+                    <i class="fa-solid fa-bullhorn "></i>
                     <p class="text-xs md:text-sm lg:text-base">
                         {{ $company->description }}
                     </p>
-                </div>
+                </div> --}}
 
                 <div class="flex items-center gap-2 text-center md:text-left">
                     <i class="fa-solid fa-location-dot text-white"></i>

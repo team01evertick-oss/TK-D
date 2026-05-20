@@ -27,12 +27,12 @@
                     <p class="break-all">{{ $company->email }}</p>
                 </div>
 
-                <div class="flex items-center gap-2 text-center md:text-left">
+                {{-- <div class="flex items-center gap-2 text-center md:text-left">
                     <i class="fa-solid fa-bullhorn "></i>
                     <p class="text-xs md:text-sm lg:text-base">
                         {{ $company->description }}
                     </p>
-                </div>
+                </div> --}}
 
                 <div class="flex items-center gap-2 text-center md:text-left">
                     <i class="fa-solid fa-location-dot text-white"></i>
@@ -420,31 +420,103 @@
             </div>
 
         </div>
-
         {{-- CARDS --}}
         <div
-            class="container max-w-7xl mx-auto
-    grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
-    gap-6 lg:gap-10
-    px-5
-    pt-24 sm:pt-28 lg:pt-30
-    pb-16 lg:pb-20">
-
-            {{-- CARD --}}
-            <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
+            class="container  mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10 px-5 pt-24 sm:pt-28 lg:pt-30 pb-16 lg:pb-20">
+            {{-- card --}}
+            <div class="rounded-xl overflow-hidden shadow">
 
                 {{-- IMAGE AREA --}}
+                <div
+                    class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px] rounded-xl">
+
+                    <img src="{{ asset('images/iso-certificate-removebg-preview.png') }}" alt="ISO & HACCP aligned"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- overlay --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                    <p class="text-lg font-semibold text-white absolute bottom-5">
+                        ISO & HACCP aligned
+                    </p>
+
+                </div>
+            </div>
+            {{-- card --}}
+            <div class="rounded-xl overflow-hidden shadow">
+
+                {{-- IMAGE AREA --}}
+                <div
+                    class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px] rounded-xl">
+
+                    <img src="{{ asset('images/cogs-removebg-preview.png') }}" alt="Modern machinery"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- overlay --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                    <p class="text-lg font-semibold text-white absolute bottom-5">
+                        Modern machinery
+                    </p>
+
+                </div>
+            </div>
+            {{-- card --}}
+            <div class="rounded-xl overflow-hidden shadow">
+
+                {{-- IMAGE AREA --}}
+                <div
+                    class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px] rounded-xl">
+
+                    <img src="{{ asset('images/supply-chain-management-removebg-preview.png') }}"
+                        alt="Reliable supply chain" class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- overlay --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                    <p class="text-lg font-semibold text-white absolute bottom-5">
+                        Reliable supply chain
+                    </p>
+
+                </div>
+            </div>
+            {{-- card --}}
+            <div class="rounded-xl overflow-hidden shadow">
+
+                {{-- IMAGE AREA --}}
+                <div
+                    class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px] rounded-xl">
+
+                    <img src="{{ asset('images/export-removebg-preview.png') }}" alt="Export experience"
+                        class="w-20 h-auto object-contain brightness-0 invert">
+
+                    {{-- overlay --}}
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                    <p class="text-lg font-semibold text-white absolute bottom-5">
+                        Export experience
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+        {{-- CARDS --}}
+        {{-- <div
+            class="container  mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10 px-5 pt-24 sm:pt-28 lg:pt-30 pb-16 lg:pb-20">
+
+            <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
+
                 <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
 
                     <img src="{{ asset('images/iso-certificate-removebg-preview.png') }}" alt="ISO & HACCP aligned"
                         class="w-20 h-auto object-contain brightness-0 invert">
 
-                    {{-- optional overlay (if you still want dark effect) --}}
                     <div class="absolute inset-0 bg-black/10"></div>
 
                 </div>
 
-                {{-- TEXT --}}
                 <div class="py-4 px-3 text-center">
                     <p class="text-lg font-semibold text-[#ED1C24]">
                         ISO & HACCP aligned
@@ -453,21 +525,17 @@
 
             </div>
 
-            {{-- CARD --}}
             <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
 
-                {{-- IMAGE AREA --}}
                 <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
 
                     <img src="{{ asset('images/cogs-removebg-preview.png') }}" alt="ISO & HACCP aligned"
                         class="w-20 h-auto object-contain brightness-0 invert">
 
-                    {{-- optional overlay (if you still want dark effect) --}}
                     <div class="absolute inset-0 bg-black/10"></div>
 
                 </div>
 
-                {{-- TEXT --}}
                 <div class="py-4 px-3 text-center">
                     <p class="text-lg font-semibold text-[#ED1C24]">
                         Modern machinery
@@ -476,21 +544,17 @@
 
             </div>
 
-            {{-- CARD --}}
             <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
 
-                {{-- IMAGE AREA --}}
                 <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
 
-                    <img src="{{ asset('images/supply-chain-management-removebg-preview.png') }}" alt="ISO & HACCP aligned"
-                        class="w-20 h-auto object-contain brightness-0 invert">
+                    <img src="{{ asset('images/supply-chain-management-removebg-preview.png') }}"
+                        alt="ISO & HACCP aligned" class="w-20 h-auto object-contain brightness-0 invert">
 
-                    {{-- optional overlay (if you still want dark effect) --}}
                     <div class="absolute inset-0 bg-black/10"></div>
 
                 </div>
 
-                {{-- TEXT --}}
                 <div class="py-4 px-3 text-center">
                     <p class="text-lg font-semibold text-[#ED1C24]">
                         Reliable supply chain
@@ -499,21 +563,17 @@
 
             </div>
 
-            {{-- CARD --}}
             <div class="max-w-[264px] mx-auto rounded-xl overflow-hidden bg-white shadow">
 
-                 {{-- IMAGE AREA --}}
                 <div class="relative bg-[#0B0B54] flex items-center justify-center h-[220px] sm:h-[240px] lg:h-[264px]">
 
                     <img src="{{ asset('images/export-removebg-preview.png') }}" alt="ISO & HACCP aligned"
                         class="w-20 h-auto object-contain brightness-0 invert">
 
-                    {{-- optional overlay (if you still want dark effect) --}}
                     <div class="absolute inset-0 bg-black/10"></div>
 
                 </div>
 
-                {{-- TEXT --}}
                 <div class="py-4 px-3 text-center">
                     <p class="text-lg font-semibold text-[#ED1C24]">
                         Export experience
@@ -522,7 +582,7 @@
 
             </div>
 
-        </div>
+        </div> --}}
 
     </div>
     </div>
