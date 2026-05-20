@@ -256,7 +256,7 @@
         <!-- BUTTON -->
         <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
-            contact us
+            Request Quotation
         </a>
 
 

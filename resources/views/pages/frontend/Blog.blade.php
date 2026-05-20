@@ -33,12 +33,12 @@
 
                     {{-- BLUR BACKGROUND --}}
                     <div class="absolute inset-0 scale-110">
-                        <img src="{{ asset('images/herosection.jpg') }}" alt="blur background"
+                        <img src="{{ asset('images/rice-straw.png') }}" alt="blur background"
                             class="w-full h-full object-cover blur-sm opacity-40">
                     </div>
 
                     {{-- MAIN IMAGE --}}
-                    <img src="{{ asset('images/herosection.jpg') }}"
+                    <img src="{{ asset('images/rice-straw.png') }}"
                         class="relative z-10 w-full h-[220px] sm:h-[260px] md:h-[300px] object-contain"
                         alt="Rice Flour Drinking Straws">
 
@@ -52,7 +52,7 @@
                     </p>
 
                     <p class="text-sm text-gray-600 pb-3 line-clamp-3 break-words w-full ">
-                        Rice straw vs Paper straw
+                        Rice straws are a durable, eco-friendly alternative that stays strong in hot and cold drinks, offering a better and more stable drinking experience than paper straws.
                     </p>
 
                     {{-- BUTTON --}}

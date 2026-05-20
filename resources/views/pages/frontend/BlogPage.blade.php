@@ -82,7 +82,7 @@
     </div>
 
     {{-- comparison --}}
-    <div class="py-20 relative px-4 lg:px-0">
+    <div id="rice-straw-vs-paper-straw" class="py-20 relative px-4 lg:px-0">
 
         <!-- SECTION TITLE -->
         <div class="absolute top-10 md:top-20 left-0 w-2/3 md:w-1/3 overflow-hidden">

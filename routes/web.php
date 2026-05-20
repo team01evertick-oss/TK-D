@@ -160,11 +160,11 @@ Route::get('/our-trading-products', function () {
 
     $paper = Product::where('title', 'Paper cups & bowls')->first();
 
-    $recycled = Product::where('title', 'Recycled plastic cups')->first();
+    $plastic = Product::where('title', 'Recycled plastic cups')->first();
 
     return view(
         'pages.frontend.ProductPage',
-        compact('hero','products', 'mainProduct', 'paper', 'recycled')
+        compact('hero','products', 'mainProduct', 'paper', 'plastic')
     );
 });
 

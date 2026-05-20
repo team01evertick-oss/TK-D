@@ -124,8 +124,8 @@
                     {{-- ROW 1 --}}
                     <div class="grid grid-cols-2 gap-4 max-w-3xl">
 
-                        <div>
-                            <img src="{{ asset('images/serve1.jpg') }}" class="w-full max-w-[268px] h-auto object-cover">
+                        <div class="flex items-end">
+                            <img src="{{ asset('images/photo_2026-05-20_11-03-20.jpg') }}" class="w-full max-w-[268px] h-auto object-cover">
                         </div>
 
                         <div class="flex items-end">
@@ -776,7 +776,7 @@
         <!-- BUTTON -->
         <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
-            contact us
+            Request Quotation
         </a>
 
 

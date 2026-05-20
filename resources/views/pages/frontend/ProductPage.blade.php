@@ -208,121 +208,125 @@
         </div>
     </div>
 
-    {{-- PAPER PRODUCT --}}
-    <div class="my-20 relative overflow-hidden">
+{{-- PAPER PRODUCT --}}
+<div class="my-20 relative overflow-hidden">
 
-        {{-- TITLE --}}
-        <div id="paper" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+    {{-- TITLE --}}
+    <div id="plastic" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
-            <div class="absolute inset-0 bg-[#ED1C24]
-        [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
-            </div>
-
-            <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
-                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
-                    {{ $paper->title }}
-                </h1>
-            </div>
-
+        <div class="absolute inset-0 bg-[#ED1C24]
+    [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
         </div>
 
-        <div class="container mx-auto px-5 pt-28">
+        <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
+            <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
+                {{ $plastic->title }}
+            </h1>
+        </div>
 
-            <div class="flex flex-col lg:flex-row gap-12 items-start">
+    </div>
 
-                {{-- LEFT --}}
-                <div class="w-full lg:w-1/2">
+    <div class="container mx-auto px-5 pt-28">
 
-                    @php
-                        $paperImages = collect(json_decode($paper->images, true) ?? []);
-                    @endphp
+        <div class="flex flex-col lg:flex-row gap-12 items-start">
 
-                    {{-- MAIN IMAGE --}}
-                    <img id="paper-main-image" src="{{ asset('storage/' . ($paperImages[0] ?? '')) }}"
-                        class="w-full h-[400px] object-contain rounded-lg shadow-lg">
+            {{-- LEFT --}}
+            <div class="w-full lg:w-1/2">
 
-                    {{-- SUB IMAGES --}}
-                    <div class="grid grid-cols-5 gap-3 mt-5">
+                @php
+                    $plasticImages = collect(json_decode($plastic->images, true) ?? []);
+                @endphp
 
-                        @foreach ($paperImages->take(5) as $img)
-                            <img src="{{ asset('storage/' . $img) }}"
-                                onclick="document.getElementById('paper-main-image').src=this.src"
-                                class="w-full h-24 object-cover rounded-lg border cursor-pointer hover:border-red-500 transition">
-                        @endforeach
+                {{-- MAIN IMAGE --}}
+                <img id="plastic-main-image"
+                    src="{{ asset('storage/' . ($plasticImages[0] ?? '')) }}"
+                    class="w-full h-[400px] object-contain rounded-lg shadow-lg">
 
-                    </div>
+                {{-- SUB IMAGES --}}
+                <div class="grid grid-cols-5 gap-3 mt-5">
 
-                </div>
-
-                {{-- RIGHT --}}
-                <div class="w-full lg:w-1/2 space-y-6">
-
-                    <h2 class="text-3xl md:text-4xl font-bold text-[#0B0B54]">
-                        Product Specifications
-                    </h2>
-
-                    <ul class="text-gray-600 leading-relaxed text-lg list-disc pl-6 space-y-2">
-                        <li>16oz</li>
-                        <li>20oz</li>
-                        <li>22oz</li>
-                    </ul>
+                    @foreach ($plasticImages->take(5) as $img)
+                        <img src="{{ asset('storage/' . $img) }}"
+                            onclick="document.getElementById('plastic-main-image').src=this.src"
+                            class="w-full h-24 object-cover rounded-lg border cursor-pointer hover:border-red-500 transition">
+                    @endforeach
 
                 </div>
 
             </div>
 
-            {{-- OTHER IMAGES --}}
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-5 mt-10">
+            {{-- RIGHT --}}
+            <div class="w-full lg:w-1/2 space-y-6">
 
-                @foreach ($paperImages->skip(5) as $img)
-                    <img src="{{ asset('storage/' . $img) }}" class="w-full h-60 object-cover rounded-xl shadow-lg">
-                @endforeach
+                <h2 class="text-3xl md:text-4xl font-bold text-[#0B0B54]">
+                    Product Specifications
+                </h2>
+
+                <ul class="text-gray-600 leading-relaxed text-lg list-disc pl-6 space-y-2">
+                    <li>16oz</li>
+                    <li>20oz</li>
+                    <li>22oz</li>
+                    <li>24oz</li>
+                </ul>
 
             </div>
+
+        </div>
+
+        {{-- OTHER IMAGES --}}
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-5 mt-10">
+
+            @foreach ($plasticImages->skip(5) as $img)
+                <img src="{{ asset('storage/' . $img) }}"
+                    class="w-full h-60 object-cover rounded-xl shadow-lg">
+            @endforeach
 
         </div>
 
     </div>
 
-    {{-- RECYCLED PRODUCT --}}
-    <div class="my-20 relative overflow-hidden">
+</div>
 
-        {{-- TITLE --}}
-        <div id="recycled" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+{{-- RECYCLED PRODUCT --}}
+<div class="my-20 relative overflow-hidden">
 
-            <div class="absolute inset-0 bg-[#ED1C24]
-        [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
-            </div>
+    {{-- TITLE --}}
+    <div id="paper" class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
-            <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
-                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
-                    {{ $recycled->title }}
-                </h1>
-            </div>
-
+        <div class="absolute inset-0 bg-[#ED1C24]
+    [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
         </div>
 
-        <div class="container mx-auto px-5 pt-28">
+        <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
+            <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
+                {{ $paper->title }}
+            </h1>
+        </div>
 
-            @php
-                $recycledImages = json_decode($recycled->images, true) ?? [];
-            @endphp
+    </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="container mx-auto px-5 pt-28">
 
-                @foreach ($recycledImages as $img)
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        @php
+            $paperImages = collect(json_decode($paper->images, true) ?? []);
+        @endphp
 
-                        <img src="{{ asset('storage/' . $img) }}" class="w-full h-[300px] object-contain">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                    </div>
-                @endforeach
+            @foreach ($paperImages as $img)
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
 
-            </div>
+                    <img src="{{ asset('storage/' . $img) }}"
+                        class="w-full h-[300px] object-contain">
+
+                </div>
+            @endforeach
 
         </div>
 
     </div>
+
+</div>
 
 
 
@@ -344,7 +348,7 @@
         <!-- BUTTON -->
         <a href="/contact-us#contact"
             class="inline-block mt-10 bg-[#ED1C24] w-[269px]  py-3 font-semibold relative z-10 hover:bg-red-700 transition text-[20px] capitalize">
-            contact us
+            Request Quotation
         </a>
 
 
@@ -358,8 +362,8 @@
             products: data.products,
             selected: data.main,
             selectedImage: '',
+            plastic: data.plastic,
             paper: data.paper,
-            recycled: data.recycled,
 
             selectedSize: data.main.size,
             selectedColor: JSON.parse(data.main.color)[0],

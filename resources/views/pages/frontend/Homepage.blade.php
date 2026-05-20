@@ -171,7 +171,7 @@
                     <!-- INFO -->
                     <div class="flex flex-col justify-center items-center gap-3 py-6 px-4">
 
-                        <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Rice Straws</p>
+                        <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Rice Flour Drinking Straws</p>
 
                         <a href="/our-trading-products#rice-straw"
                             class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
@@ -245,7 +245,7 @@
 
                         <p class="font-semibold text-[17px] md:text-[19px] line-clamp-1">Plastic Products (Recycled)</p>
 
-                        <a href="/our-trading-products#recycled"
+                        <a href="/our-trading-products#plastic"
                             class="w-full text-center py-2 border bg-[#0B0B54] hover:bg-[#ED1C24] transition-all duration-500 text-white">
                             Explore Product
                         </a>

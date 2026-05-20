@@ -57,7 +57,7 @@
                         </p>
 
                         {{-- BUTTON --}}
-                        <a href="{{ url('/activity/' . $activity->slug) }}"
+                        <a href="{{ url('/activity/detail/' . $activity->slug) }}"
                             class="mt-auto bg-[#0B0B54] w-full text-white text-center py-2 rounded hover:bg-red-600 transition">
 
                             View Details

@@ -10,10 +10,10 @@
 
                 {{-- LOGO --}}
                 <img src="{{ asset('images/logo.jpg') }}" alt="logo"
-                    class="w-[200px] sm:w-[340px] h-auto object-contain">
+                    class="w-[140px] sm:w-[180px] h-auto object-contain">
 
                 {{-- MAP --}}
-                {{-- <div class="w-full">
+                <div class="w-full">
 
                     <p class="text-2xl md:text-3xl font-bold text-white py-5 text-center lg:text-left">
                         Map
@@ -28,7 +28,7 @@
 
                     </div>
 
-                </div> --}}
+                </div>
 
             </div>
 
@@ -165,7 +165,6 @@
                             @endif
 
                         </div>
-                        
 
                     </div>
 
