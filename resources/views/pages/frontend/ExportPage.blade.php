@@ -2,147 +2,289 @@
 
 @section('content')
     {{-- hero section --}}
-    <div class="h-[93vh] bg-cover bg-center text-white relative"
-        style="background-image: url('{{ asset('storage/' . $hero->background_image) }}');">
+   {{-- HERO SECTION --}}
+<div
+    class="min-h-screen lg:h-[93vh]
+    bg-cover bg-center text-white
+    relative overflow-hidden"
+    style="background-image: url('{{ asset('storage/' . $hero->background_image) }}');">
 
-        <div class="absolute inset-0 bg-black/40"></div>
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/40"></div>
 
-        <!-- RED STRIP -->
-        <div class="absolute bottom-0 right-0 w-full lg:w-8/10 overflow-hidden">
+    <!-- HERO CONTENT -->
+    <div
+        class="container mx-auto
+        px-5
+        py-28 lg:py-0
+        flex items-center
+        min-h-screen lg:h-full
+        relative z-10">
 
-            <div class="absolute inset-0 bg-[#ED1C24]
-        [clip-path:polygon(10%_0,100%_0,100%_100%,0_100%)]">
+        <div
+            class="w-full lg:w-1/2
+            flex flex-col gap-5
+            text-center lg:text-left">
+
+            <!-- TITLE -->
+            <h2
+                class="text-2xl sm:text-3xl md:text-4xl lg:text-[44px]
+                leading-snug md:leading-tight
+                font-bold break-words">
+                {{ $hero->title }}
+            </h2>
+
+            <!-- SUB TITLE -->
+            <p
+                class="text-sm sm:text-base md:text-lg lg:text-[22px]
+                leading-relaxed">
+                {{ $hero->sub_title }}
+            </p>
+
+            <!-- BUTTONS -->
+            <div
+                class="flex flex-col sm:flex-row
+                gap-3 w-full sm:w-auto">
+
+                @if ($hero->btn_primary_text)
+                    <a href="{{ $hero->btn_primary_link }}"
+                        class="w-full sm:w-auto
+                        px-6 py-3
+                        border border-[#ED1C24]
+                        bg-white text-[#ED1C24]
+                        font-semibold text-center capitalize
+                        hover:bg-[#ED1C24]
+                        hover:text-white
+                        transition duration-300">
+                        {{ $hero->btn_primary_text }}
+                    </a>
+                @endif
+
+                @if ($hero->btn_secondary_text)
+                    <a href="{{ route('export.download', $export->id) }}"
+                        class="w-full sm:w-auto
+                        px-6 py-3
+                        border border-[#ED1C24]
+                        bg-white text-[#ED1C24]
+                        font-semibold text-center capitalize
+                        hover:bg-[#ED1C24]
+                        hover:text-white
+                        transition duration-300">
+                        {{ $hero->btn_secondary_text }}
+                    </a>
+                @endif
+
             </div>
+
+        </div>
+
+    </div>
+
+    <!-- RED CONTACT STRIP -->
+    <div
+        class="absolute bottom-0 left-0
+        w-full overflow-hidden z-20">
+
+        <!-- BACKGROUND SHAPE -->
+        <div
+            class="absolute inset-0 bg-[#ED1C24]
+            [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]
+            lg:[clip-path:polygon(6%_0,100%_0,100%_100%,0_100%)]">
+        </div>
+
+        <!-- CONTENT -->
+        <div
+            class="relative z-10
+            max-w-7xl mx-auto
+            px-4 sm:px-6 lg:px-10
+            py-4 md:py-5">
 
             <div
-                class="relative z-10 px-5 md:pl-15 lg:pl-20 2xl:pl-40 py-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm md:text-base">
+                class="flex flex-col lg:flex-row
+                items-center justify-between
+                gap-4 lg:gap-8
+                text-center lg:text-left">
 
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-phone "></i>
-                    <p class="break-all">{{ $company->tel }}</p>
-                </div>
+                <!-- PHONE -->
+                <div
+                    class="flex items-center gap-3
+                    min-w-0">
 
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-envelope "></i>
-                    <p class="break-all">{{ $company->email }}</p>
-                </div>
+                    <i class="fa-solid fa-phone shrink-0"></i>
 
-                {{-- <div class="flex items-center gap-2 text-center md:text-left">
-                    <i class="fa-solid fa-bullhorn "></i>
-                    <p class="text-xs md:text-sm lg:text-base">
-                        {{ $company->description }}
+                    <p
+                        class="text-sm md:text-base
+                        truncate">
+                        {{ $company->tel }}
                     </p>
-                </div> --}}
 
-                <div class="flex items-center gap-2 text-center md:text-left">
-                    <i class="fa-solid fa-location-dot text-white"></i>
-                    <p class="text-xs md:text-sm lg:text-base">
+                </div>
+
+                <!-- EMAIL -->
+                <div
+                    class="flex items-center gap-3
+                    min-w-0">
+
+                    <i class="fa-solid fa-envelope shrink-0"></i>
+
+                    <p
+                        class="text-sm md:text-base
+                        truncate">
+                        {{ $company->email }}
+                    </p>
+
+                </div>
+
+                <!-- LOCATION -->
+                <div
+                    class="flex items-center gap-3
+                    min-w-0">
+
+                    <i class="fa-solid fa-location-dot shrink-0"></i>
+
+                    <p
+                        class="text-sm md:text-base
+                        lg:whitespace-nowrap">
                         {{ $company->location }}
                     </p>
+
                 </div>
 
             </div>
+
         </div>
 
-        <!-- HERO CONTENT -->
-        <div class="container mx-auto px-5 flex items-center h-full relative z-10">
-            <div class="w-full lg:w-1/2 flex flex-col gap-5 text-center md:text-left">
-
-                <h2
-                    class="text-xl sm:text-2xl md:text-4xl lg:text-[44px]
-                       leading-snug md:leading-tight font-bold break-words">
-                    {{ $hero->title }}
-                </h2>
-
-                <p class="text-sm sm:text-base md:text-lg lg:text-[22px] leading-relaxed">
-                    {{ $hero->sub_title }}
-                </p>
-
-                <!-- Buttons -->
-                <div class="flex flex-col sm:flex-row gap-3 w-full">
-                    @if ($hero->btn_primary_text)
-                        <a href={{ $hero->btn_primary_link }}
-                            class="w-full sm:w-auto px-6 py-3 border border-[#ED1C24]
-                          bg-white text-[#ED1C24] font-semibold text-center capitalize">
-                            {{ $hero->btn_primary_text }}
-                        </a>
-                    @endif
-
-                    @if ($hero->btn_secondary_text)
-                        <a href="{{ route('export.download', $export->id) }}"
-                            class="w-full sm:w-auto px-6 py-3 border border-[#ED1C24]
-                          bg-white text-[#ED1C24] font-semibold text-center capitalize">
-                            {{ $hero->btn_secondary_text }}
-                        </a>
-                    @endif
-
-                </div>
-            </div>
-        </div>
     </div>
+
+</div>
 
     {{-- our target --}}
-    <div
-        class="my-20 bg-[#0B0B54] min-h-[577px] flex flex-col lg:flex-row items-center justify-center relative px-4 lg:px-0">
+        <div
+            class="my-20 bg-[#0B0B54]
+            min-h-[577px]
+            flex flex-col items-center justify-center
+            relative overflow-hidden
+            px-4 py-16 lg:py-24">
 
-        <!-- SECTION TITLE -->
-        <div class="absolute top-0 left-0 w-2/3 md:w-1/3 overflow-hidden">
+            <!-- SECTION TITLE -->
+            <div
+                class="absolute top-0 left-0
+                w-[85%] sm:w-2/3 md:w-1/3 overflow-hidden">
 
-            <div class="absolute inset-0 bg-[#ED1C24]
-        [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
-            </div>
+                <div
+                    class="absolute inset-0 bg-[#ED1C24]
+                    [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
+                </div>
 
-            <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
-                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
-                    Our Target Buyers
-                </h1>
-            </div>
+                <div
+                    class="relative z-10
+                    px-4 md:px-6 py-3
+                    flex justify-start md:justify-center">
 
-        </div>
+                    <h1
+                        class="text-base sm:text-lg md:text-2xl
+                        font-bold text-white capitalize">
+                        Our Target Buyers
+                    </h1>
 
-        <div class="text-white flex flex-col md:flex-row items-center gap-10 w-full max-w-6xl px-5">
-
-            {{-- text --}}
-            <div class="text-center md:text-left">
-
-                <p class="mb-2 text-[22px] md:text-[30px]">We serve:</p>
-
-                <ul class="list-disc pl-5 space-y-1 text-[16px] md:text-[20px] text-left">
-                    <li>Importers &amp; Distributors</li>
-                    <li>Supermarkets &amp; Retail Chains</li>
-                    <li>F&amp;B brands (coffee, bubble tea, restaurants)</li>
-                    <li>Eco-friendly product wholesalers</li>
-                </ul>
+                </div>
 
             </div>
 
-            {{-- images --}}
-            <div class="w-full flex justify-center py-10">
+            <!-- MAIN CONTENT -->
+            <div
+                class="w-full max-w-7xl mx-auto
+                text-white
+                flex flex-col lg:flex-row
+                items-center justify-between
+                gap-12 lg:gap-20
+                px-2 sm:px-5 mt-10">
 
-                <div>
+                {{-- TEXT --}}
+                <div
+                    class="w-full lg:w-[40%]
+                    text-center lg:text-left">
 
-                    {{-- ROW 1 --}}
-                    <div class="grid grid-cols-2 gap-4 max-w-3xl">
+                    <p
+                        class="mb-4
+                        text-2xl md:text-[30px]
+                        font-semibold">
+                        We serve:
+                    </p>
 
-                        <div class="flex items-end">
-                            <img src="{{ asset('images/photo_2026-05-20_11-03-20.jpg') }}" class="w-full max-w-[268px] h-auto object-cover">
+                    <ul
+                        class="list-disc
+                        pl-5 space-y-2
+                        text-base md:text-[20px]
+                        text-left inline-block">
+
+                        <li>Importers &amp; Distributors</li>
+
+                        <li>Supermarkets &amp; Retail Chains</li>
+
+                        <li>
+                            F&amp;B brands
+                            (coffee, bubble tea, restaurants)
+                        </li>
+
+                        <li>Eco-friendly product wholesalers</li>
+
+                    </ul>
+
+                </div>
+
+                {{-- IMAGES --}}
+                <div
+                    class="w-full lg:w-[60%]
+                    flex justify-center">
+
+                    <div class="w-full max-w-2xl">
+
+                        {{-- ROW 1 --}}
+                        <div
+                            class="grid grid-cols-2
+                            gap-3 sm:gap-5">
+
+                            <div class="flex items-end">
+                                <img
+                                    src="{{ asset('images/photo_2026-05-20_11-03-20.jpg') }}"
+                                    class="w-full
+                                    h-[180px] sm:h-[240px] md:h-[300px]
+                                    object-cover rounded-xl shadow-lg">
+                            </div>
+
+                            <div class="flex items-end">
+                                <img
+                                    src="{{ asset('images/serve2.jpg') }}"
+                                    class="w-full
+                                    h-[160px] sm:h-[220px] md:h-[250px]
+                                    object-cover rounded-xl shadow-lg">
+                            </div>
+
                         </div>
 
-                        <div class="flex items-end">
-                            <img src="{{ asset('images/serve2.jpg') }}" class="w-full max-w-[188px] h-auto object-cover">
-                        </div>
+                        {{-- ROW 2 --}}
+                        <div
+                            class="grid grid-cols-2
+                            gap-3 sm:gap-5
+                            pt-3 sm:pt-5">
 
-                    </div>
+                            <div class="flex justify-end items-start">
+                                <img
+                                    src="{{ asset('images/serve3.jpg') }}"
+                                    class="w-full
+                                    h-[170px] sm:h-[220px] md:h-[260px]
+                                    object-cover rounded-xl shadow-lg">
+                            </div>
 
-                    {{-- ROW 2 --}}
-                    <div class="grid grid-cols-2 gap-4 max-w-3xl pt-5">
+                            <div>
+                                <img
+                                    src="{{ asset('images/serve4.jpg') }}"
+                                    class="w-full
+                                    h-[200px] sm:h-[260px] md:h-[320px]
+                                    object-cover rounded-xl shadow-lg">
+                            </div>
 
-                        <div class="flex justify-end items-start">
-                            <img src="{{ asset('images/serve3.jpg') }}" class="w-full max-w-[250px] h-auto object-contain">
-                        </div>
-
-                        <div>
-                            <img src="{{ asset('images/serve4.jpg') }}" class="w-auto h-[300px] object-contain">
                         </div>
 
                     </div>
@@ -152,8 +294,6 @@
             </div>
 
         </div>
-    </div>
-
     {{-- product overview --}}
     <div x-data="productViewer({
         products: {{ Js::from($products) }},

@@ -2,48 +2,116 @@
 
 @section('content')
     {{-- hero section --}}
-    <div id="tabsRoot relative">
+   <div id="tabsRoot" class="relative overflow-hidden">
 
-        <!-- HERO -->
-        <div class="min-h-[85vh] lg:min-h-[93vh] bg-cover bg-center text-white relative flex items-center"
-            style="background-image: url('{{ asset('storage/' . $hero->background_image) }}');">
+    <!-- HERO -->
+    <section
+        class="relative min-h-screen lg:min-h-[93vh]
+        bg-cover bg-center flex items-center text-white"
+        style="background-image: url('{{ asset('storage/' . $hero->background_image) }}');">
 
-            <div class="absolute inset-0 bg-black/40"></div>
-
-            <!-- HERO CONTENT -->
-            <div class="container mx-auto px-5 relative z-10 pt-20 pb-10 lg:pt-0">
-                <div class="max-w-2xl lg:w-1/2 flex flex-col gap-5 text-center md:text-left mx-auto lg:mx-0">
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold leading-tight">
-                        {{ $hero->title }}
-                    </h2>
-                    <p class="text-base sm:text-lg md:text-xl lg:text-[22px] leading-relaxed">
-                        {{ $hero->sub_title }}
-                    </p>
-                </div>
-            </div>
-
-            <!-- TABS -->
-            <div class="absolute bottom-[-45px] md:bottom-[-55px] left-1/2 -translate-x-1/2 w-full max-w-5xl px-4 lg:px-0">
-                <div id="tabButtons" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-                </div>
-            </div>
-        </div>
+        <!-- OVERLAY -->
+        <div class="absolute inset-0 bg-black/50"></div>
 
         <!-- CONTENT -->
-        <div class="container mx-auto text-center py-20">
+        <div
+            class="container mx-auto
+            px-4 sm:px-6 lg:px-8
+            relative z-10
+            pt-28 pb-40 md:pb-28 lg:pb-20">
 
-            <h3 id="tabTitle" class="text-2xl font-bold mb-6"></h3>
+            <div
+                class="max-w-3xl
+                mx-auto lg:mx-0
+                text-center lg:text-left">
 
-            <div id="tabContent"></div>
+                <h2
+                    class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl
+                    font-bold leading-tight">
+
+                    {{ $hero->title }}
+
+                </h2>
+
+                <p
+                    class="mt-5
+                    text-base sm:text-lg md:text-xl lg:text-2xl
+                    leading-relaxed text-gray-200">
+
+                    {{ $hero->sub_title }}
+
+                </p>
+
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div
+            class="absolute
+            left-1/2 -translate-x-1/2
+            bottom-[-120px] sm:bottom-[-90px] md:bottom-[-70px]
+            w-full max-w-6xl
+            px-4 sm:px-6 lg:px-8
+            z-20">
+
+            <div
+                id="tabButtons"
+                class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                <!-- CARD -->
+                <!--
+                <div class="bg-white rounded-2xl shadow-xl p-5 min-h-[170px] flex flex-col items-center justify-center text-center">
+                    icon
+                    title
+                </div>
+                -->
+
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
-    <!-- CTA SECTION -->
-    <div class="mt-20 bg-[#0B0B54] text-white py-16 md:py-20 text-center relative overflow-hidden">
+    <!-- SPACE FOR FLOATING TABS -->
+    <div class="h-[140px] sm:h-[110px] md:h-[80px]"></div>
 
-        <h2 class="mx-auto max-w-4xl text-lg sm:text-xl md:text-2xl lg:text-[32px] font-bold mb-8 leading-relaxed px-4">
+    <!-- CONTENT -->
+    <section
+        class="container mx-auto
+        px-4 sm:px-6 lg:px-8
+        py-12 md:py-20">
+
+        <h3
+            id="tabTitle"
+            class="text-2xl md:text-3xl font-bold text-center mb-8">
+        </h3>
+
+        <div
+            id="tabContent"
+            class="max-w-5xl mx-auto">
+        </div>
+
+    </section>
+
+</div>
+
+<!-- CTA SECTION -->
+<section
+    class="bg-[#0B0B54]
+    text-white
+    py-14 md:py-20
+    mt-10 md:mt-20
+    overflow-hidden">
+
+    <div
+        class="container mx-auto
+        px-4 sm:px-6 lg:px-8
+        text-center">
+
+        <h2
+            class="max-w-4xl mx-auto
+            text-lg sm:text-xl md:text-2xl lg:text-4xl
+            font-bold leading-relaxed">
 
             “From local agricultural resources to global markets,
             TK&D transforms rice into sustainable solutions
@@ -53,95 +121,229 @@
 
     </div>
 
+</section>
+
     {{-- team --}}
-    <div class="py-20 relative">
+   <div class="py-20 relative">
 
-        <!-- SECTION TITLE -->
-        <div class="absolute top-10 md:top-20 left-0 w-2/3 md:w-1/3 overflow-hidden">
+    <!-- SECTION TITLE -->
+    <div class="absolute top-10 md:top-20 left-0 w-2/3 md:w-1/3 overflow-hidden">
 
-            <div class="absolute inset-0 bg-[#ED1C24]
+        <div
+            class="absolute inset-0 bg-[#ED1C24]
             [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]">
-            </div>
+        </div>
 
-            <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
-                <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
-                    Team Work
-                </h1>
-            </div>
+        <div class="relative z-10 px-4 md:px-6 py-3 flex justify-start md:justify-center">
+            <h1 class="text-lg md:text-2xl font-bold text-white capitalize">
+                Team Work
+            </h1>
+        </div>
+
+    </div>
+
+    <!-- TEAM SECTION -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-28">
+
+        <!-- TOP 2 MEMBERS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+
+            @foreach ($teams->slice(0, 2) as $member)
+
+                <div
+                    class="text-center border border-gray-200 bg-white overflow-hidden">
+
+                    <!-- IMAGE -->
+                    <div class="relative bg-gray-50">
+
+                        <img
+                            src="{{ asset('storage/' . $member->image) }}"
+                            alt="{{ $member->name }}"
+
+                            class="
+                                w-full
+                                h-auto
+                                object-contain
+                                object-center
+
+                                max-h-[450px]
+                                xl:max-h-[650px]
+                                2xl:max-h-[750px]
+                            ">
+
+                        <!-- RED SHAPE -->
+                        <div
+                            class="absolute bottom-0 right-0
+                            w-1/3 sm:w-1/4 h-[24px] overflow-hidden">
+
+                            <div
+                                class="absolute inset-0 bg-[#ED1C24]
+                                [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TEXT -->
+                    <div class="py-5 px-3">
+
+                        <p
+                            class="text-[#ED1C24]
+                            font-semibold
+                            text-lg sm:text-xl">
+
+                            {{ $member->name }}
+
+                        </p>
+
+                        <p
+                            class="text-[#0B0B54]
+                            text-sm sm:text-base">
+
+                            {{ $member->role }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            @endforeach
 
         </div>
 
-        <!-- TEAM SECTION -->
-        <div class="container mx-auto px-5 pt-28">
+        <!-- MIDDLE 3 MEMBERS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                @foreach ($teams->slice(0, 2) as $member)
-                    <div class="text-center border">
-                        <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full  object-contain">
-                            <div class="absolute bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
-                                <div
-                                    class="absolute inset-0 bg-[#ED1C24]
-                        [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
-                                </div>
+            @foreach ($teams->slice(2, 3) as $member)
+
+                <div
+                    class="text-center border border-gray-200 bg-white overflow-hidden">
+
+                    <div class="relative bg-gray-50">
+
+                        <img
+                            src="{{ asset('storage/' . $member->image) }}"
+                            alt="{{ $member->name }}"
+
+                            class="
+                                w-full
+                                h-auto
+                                object-contain
+                                object-center
+
+                                max-h-[380px]
+                                xl:max-h-[520px]
+                            ">
+
+                        <div
+                            class="absolute bottom-0 right-0
+                            w-1/3 sm:w-1/4 h-[24px] overflow-hidden">
+
+                            <div
+                                class="absolute inset-0 bg-[#ED1C24]
+                                [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
                             </div>
+
                         </div>
 
-                        <div class="mt-3">
-                            <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
-                            <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
-                        </div>
                     </div>
-                @endforeach
-            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6 mt-10">
-                @foreach ($teams->slice(2, 3) as $member)
-                    <div class="text-center border">
-                        <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
+                    <div class="py-4 px-3">
 
-                            <div class="absolute bottom-0 md:bottom-20 lg:bottom-6.5 xl:bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
-                                <div
-                                    class="absolute inset-0 bg-[#ED1C24]
-                        [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
-                                </div>
+                        <p
+                            class="text-[#ED1C24]
+                            font-semibold
+                            text-lg">
+
+                            {{ $member->name }}
+
+                        </p>
+
+                        <p
+                            class="text-[#0B0B54]
+                            text-sm sm:text-base">
+
+                            {{ $member->role }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+        <!-- LAST 4 MEMBERS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+
+            @foreach ($teams->slice(5, 4) as $member)
+
+                <div
+                    class="text-center border border-gray-200 bg-white overflow-hidden">
+
+                    <div class="relative bg-gray-50">
+
+                        <img
+                            src="{{ asset('storage/' . $member->image) }}"
+                            alt="{{ $member->name }}"
+
+                            class="
+                                w-full
+                                h-auto
+                                object-contain
+                                object-center
+
+                                max-h-[320px]
+                                xl:max-h-[450px]
+                            ">
+
+                        <div
+                            class="absolute bottom-0 right-0
+                            w-1/3 sm:w-1/4 h-[24px] overflow-hidden">
+
+                            <div
+                                class="absolute inset-0 bg-[#ED1C24]
+                                [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
                             </div>
+
                         </div>
 
-                        <div class="mt-3">
-                            <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
-                            <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
-                        </div>
                     </div>
-                @endforeach
-            </div>
 
-            <div class="grid grid-cols-4 gap-6 mt-10">
-                @foreach ($teams->slice(5, 4) as $member)
-                    <div class="text-center border">
-                        <div class="relative overflow-hidden">
-                            <img src="{{ asset('storage/' . $member->image) }}" class="w-full h-[452px] object-contain">
+                    <div class="py-4 px-3">
 
-                            <div class="absolute bottom-0 md:bottom-[118px] lg:bottom-18.5 xl:bottom-8 2xl:bottom-0 right-0 w-1/2 h-[24px] overflow-hidden">
-                                <div
-                                    class="absolute inset-0 bg-[#ED1C24]
-                        [clip-path:polygon(20%_100%,100%_100%,100%_0%,40%_0%)]">
-                                </div>
-                            </div>
-                        </div>
+                        <p
+                            class="text-[#ED1C24]
+                            font-semibold
+                            text-base lg:text-lg break-words">
 
-                        <div class="mt-3">
-                            <p class="text-[#ED1C24] font-semibold">{{ $member->name }}</p>
-                            <p class="text-[#0B0B54] text-sm">{{ $member->role }}</p>
-                        </div>
+                            {{ $member->name }}
+
+                        </p>
+
+                        <p
+                            class="text-[#0B0B54]
+                            text-sm sm:text-base break-words">
+
+                            {{ $member->role }}
+
+                        </p>
+
                     </div>
-                @endforeach
-            </div>
+
+                </div>
+
+            @endforeach
 
         </div>
 
     </div>
+
+</div>
 
     {{-- certificate --}}
     <div class="bg-[#0B0B54] py-20">
